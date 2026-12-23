@@ -41,7 +41,7 @@
       line-height: 1.5;
       padding: 20px;
     }
-    .container { max-width: 1160px; margin: 0 auto; }
+    .container { max-width: 1180px; margin: 0 auto; }
     header {
       display: flex; flex-wrap: wrap; gap: 12px;
       justify-content: space-between; align-items: center;
@@ -105,7 +105,7 @@
     @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
     form.row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
       gap: 10px;
       align-items: end;
     }
@@ -152,6 +152,18 @@
       align-items: center;
       margin-top: 10px;
     }
+    .day-summary {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
   </style>
 </head>
 <body>
@@ -159,7 +171,7 @@
     <header>
       <div>
         <h1>Dziennik Wagi i Nawodnienia</h1>
-        <div class="subtitle">Pomiary masy ciała, dzienne spożycie wody (L), wahania dobowe, wykresy oraz eksport/import</div>
+        <div class="subtitle">Pomiary masy ciała, dzienne spożycie wody (L), cele na dany dzień, wykresy oraz eksport/import</div>
       </div>
       <div class="toolbar">
         <button id="themeBtn" type="button">Motyw jasny/ciemny</button>
@@ -197,9 +209,9 @@
         <div class="kpi-sub" id="kpiDaySub">rano → wieczór</div>
       </div>
       <div class="card">
-        <div class="kpi-label">Woda dzisiaj</div>
-        <div class="kpi-value" id="kpiWaterToday">0,00 L</div>
-        <div class="kpi-sub" id="kpiWaterGoalSub">cel: 2,00 L</div>
+        <div class="kpi-label">Woda (wybrany dzień)</div>
+        <div class="kpi-value" id="kpiWaterDay">0,00 L</div>
+        <div class="kpi-sub" id="kpiWaterDayGoalSub">cel dnia: 2,00 L</div>
         <div class="progress-bar"><div class="progress-fill" id="waterProgress"></div></div>
       </div>
       <div class="card">
@@ -234,33 +246,43 @@
       </div>
 
       <div class="card">
-        <h2 style="margin:0 0 12px;font-size:1.05rem;">Dzienne spożycie wody (litry)</h2>
+        <h2 style="margin:0 0 12px;font-size:1.05rem;">Dzienne spożycie wody i cel na dzień</h2>
         <form id="waterForm" class="row">
           <label>
             Data
             <input type="date" id="waterDateInput" required />
           </label>
           <label>
-            Ilość (L)
-            <input type="number" id="waterAmountInput" step="0.05" min="0" max="15" placeholder="np. 2.5" required />
+            Cel dnia (L)
+            <input type="number" id="waterDayGoalInput" step="0.25" min="0.5" max="15" placeholder="np. 2.5" />
           </label>
           <label>
-            Tryb zapisu
+            Wypito (L)
+            <input type="number" id="waterAmountInput" step="0.05" min="0" max="15" placeholder="np. 2.0" required />
+          </label>
+          <label>
+            Tryb wpisu
             <select id="waterModeInput">
-              <option value="add">Dodaj do dnia</option>
-              <option value="set">Ustaw wartość dnia</option>
+              <option value="set">Ustaw wypite (dzień)</option>
+              <option value="add">Dodaj do wypitych</option>
             </select>
           </label>
-          <button type="submit" class="primary">Zapisz wodę</button>
+          <button type="submit" class="primary">Zapisz dzień</button>
         </form>
+        <div class="day-summary" id="waterDaySummary">
+          <div>Wybrany dzień: <strong id="summaryDateLabel">—</strong></div>
+          <div>Wypito: <strong id="summaryDrankLabel">0,00 L</strong></div>
+          <div>Cel: <strong id="summaryGoalLabel">2,00 L</strong></div>
+          <div>Pozostało: <strong id="summaryRemainingLabel">2,00 L</strong></div>
+        </div>
         <div class="water-quick">
-          <span class="subtitle">Szybkie dodanie dla wybranej daty:</span>
+          <span class="subtitle">Szybkie dopisanie:</span>
           <button type="button" class="water-btn" data-add-water="0.25">+0,25 L</button>
           <button type="button" class="water-btn" data-add-water="0.5">+0,50 L</button>
           <button type="button" class="water-btn" data-add-water="1.0">+1,00 L</button>
           <label style="flex-direction:row;align-items:center;gap:6px;margin-left:auto;">
-            Cel (L):
-            <input type="number" id="waterGoalInput" step="0.25" min="0.5" max="10" style="width:82px;padding:5px 8px;" />
+            Domyślny cel (L):
+            <input type="number" id="waterDefaultGoalInput" step="0.25" min="0.5" max="10" style="width:82px;padding:5px 8px;" />
           </label>
         </div>
         <div class="status" id="waterStatus"></div>
@@ -269,7 +291,7 @@
 
     <section class="card" style="margin-bottom:18px;">
       <h2 style="margin:0 0 12px;font-size:1.05rem;">Szybkie wklejanie (waga i woda)</h2>
-      <textarea id="bulkInput" placeholder="21.12.2026 wieczór: 95,3 kg&#10;22.12.2026 rano: 93,6 kg&#10;22.12.2026 wieczór: 95,05 kg&#10;23.12.2026 rano: 93,85 kg&#10;23.12.2026 woda: 2,4 L"></textarea>
+      <textarea id="bulkInput" placeholder="21.12.2026 wieczór: 95,3 kg&#10;22.12.2026 rano: 93,6 kg&#10;22.12.2026 wieczór: 95,05 kg&#10;23.12.2026 rano: 93,85 kg&#10;23.12.2026 woda: 2,4 L / cel 2,5 L"></textarea>
       <div class="toolbar" style="margin-top:8px;">
         <button id="parseBulkBtn" type="button" class="primary">Importuj wklejone</button>
         <span class="subtitle" id="bulkStatus"></span>
@@ -290,7 +312,7 @@
       </div>
 
       <div class="card">
-        <h2 style="margin:0 0 10px;font-size:1.05rem;">Wykres wody (L / dzień)</h2>
+        <h2 style="margin:0 0 10px;font-size:1.05rem;">Wykres wody vs cel dnia (L)</h2>
         <canvas id="waterChart" height="140"></canvas>
       </div>
     </section>
@@ -321,8 +343,9 @@
             <thead>
               <tr>
                 <th>Data</th>
-                <th>Woda (L)</th>
-                <th>vs cel</th>
+                <th>Wypito</th>
+                <th>Cel dnia</th>
+                <th>Bilans</th>
                 <th>Akcja</th>
               </tr>
             </thead>
@@ -335,7 +358,7 @@
 
   <script>
     const STORAGE_KEY = 'dziennik_wagi_entries_v1';
-    const WATER_KEY = 'dziennik_wagi_water_v1';
+    const WATER_KEY = 'dziennik_wagi_water_v2';
     const WATER_GOAL_KEY = 'dziennik_wagi_water_goal_v1';
     const THEME_KEY = 'dziennik_wagi_theme_v1';
 
@@ -347,13 +370,13 @@
     ];
 
     const SEED_WATER = {
-      '2026-12-21': 2.0,
-      '2026-12-22': 2.5
+      '2026-12-21': { drank: 2.0, goal: 2.0 },
+      '2026-12-22': { drank: 2.5, goal: 2.5 }
     };
 
     let entries = loadEntries();
+    let waterDefaultGoal = loadWaterDefaultGoal();
     let waterByDate = loadWater();
-    let waterGoal = loadWaterGoal();
     let sortKey = 'date';
     let sortAsc = true;
     let weightChart;
@@ -370,26 +393,55 @@
       }
     }
 
+    function loadWaterDefaultGoal() {
+      const val = parseFloat(localStorage.getItem(WATER_GOAL_KEY));
+      return Number.isFinite(val) && val > 0 ? val : 2.0;
+    }
+
+    function normalizeWaterRecord(rec) {
+      if (typeof rec === 'number') {
+        return { drank: Math.max(0, rec), goal: waterDefaultGoal };
+      }
+      if (rec && typeof rec === 'object') {
+        const drank = Number(rec.drank);
+        const goal = Number(rec.goal);
+        return {
+          drank: Number.isFinite(drank) && drank >= 0 ? drank : 0,
+          goal: Number.isFinite(goal) && goal > 0 ? goal : waterDefaultGoal
+        };
+      }
+      return { drank: 0, goal: waterDefaultGoal };
+    }
+
     function loadWater() {
       try {
         const raw = localStorage.getItem(WATER_KEY);
-        if (!raw) return { ...SEED_WATER };
+        if (!raw) {
+          const legacyRaw = localStorage.getItem('dziennik_wagi_water_v1');
+          if (legacyRaw) {
+            const legacy = JSON.parse(legacyRaw);
+            if (legacy && typeof legacy === 'object') {
+              const out = {};
+              for (const [d, v] of Object.entries(legacy)) out[d] = normalizeWaterRecord(v);
+              return out;
+            }
+          }
+          return structuredClone(SEED_WATER);
+        }
         const parsed = JSON.parse(raw);
-        return parsed && typeof parsed === 'object' ? parsed : { ...SEED_WATER };
+        if (!parsed || typeof parsed !== 'object') return structuredClone(SEED_WATER);
+        const out = {};
+        for (const [d, v] of Object.entries(parsed)) out[d] = normalizeWaterRecord(v);
+        return out;
       } catch {
-        return { ...SEED_WATER };
+        return structuredClone(SEED_WATER);
       }
-    }
-
-    function loadWaterGoal() {
-      const val = parseFloat(localStorage.getItem(WATER_GOAL_KEY));
-      return Number.isFinite(val) && val > 0 ? val : 2.0;
     }
 
     function saveAll() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
       localStorage.setItem(WATER_KEY, JSON.stringify(waterByDate));
-      localStorage.setItem(WATER_GOAL_KEY, String(waterGoal));
+      localStorage.setItem(WATER_GOAL_KEY, String(waterDefaultGoal));
     }
 
     function periodRank(p) {
@@ -423,6 +475,19 @@
 
     function todayIso() {
       return new Date().toISOString().slice(0, 10);
+    }
+
+    function getSelectedWaterDate() {
+      return document.getElementById('waterDateInput').value || todayIso();
+    }
+
+    function syncWaterFormToDate(date) {
+      const rec = waterByDate[date];
+      const goal = rec ? rec.goal : waterDefaultGoal;
+      document.getElementById('waterDayGoalInput').value = goal.toFixed(2);
+      if (document.getElementById('waterModeInput').value === 'set') {
+        document.getElementById('waterAmountInput').value = rec ? rec.drank : '';
+      }
     }
 
     function computeKpis() {
@@ -464,16 +529,31 @@
       dayEl.className = 'kpi-value ' + (lastDay ? (lastDay.diff <= 0 ? 'neg' : 'pos') : '');
       document.getElementById('kpiDaySub').textContent = lastDay ? lastDay.label : 'brak pary rano → wieczór';
 
-      const todayWater = Number(waterByDate[todayIso()] || 0);
-      document.getElementById('kpiWaterToday').textContent = formatLiters(todayWater);
-      document.getElementById('kpiWaterGoalSub').textContent = `cel: ${formatLiters(waterGoal)}`;
-      const pct = Math.min(100, Math.max(0, (todayWater / Math.max(0.1, waterGoal)) * 100));
+      const selDate = getSelectedWaterDate();
+      const rec = waterByDate[selDate] || { drank: 0, goal: waterDefaultGoal };
+      const remaining = Math.max(0, rec.goal - rec.drank);
+
+      document.getElementById('kpiWaterDay').textContent = formatLiters(rec.drank);
+      document.getElementById('kpiWaterDayGoalSub').textContent = `${formatDatePl(selDate)} · cel: ${formatLiters(rec.goal)}`;
+      const pct = Math.min(100, Math.max(0, (rec.drank / Math.max(0.1, rec.goal)) * 100));
       document.getElementById('waterProgress').style.width = `${pct}%`;
 
-      const waterVals = Object.values(waterByDate).map(Number).filter(v => Number.isFinite(v));
-      const wAvg = avg(waterVals);
+      document.getElementById('summaryDateLabel').textContent = formatDatePl(selDate);
+      document.getElementById('summaryDrankLabel').textContent = formatLiters(rec.drank);
+      document.getElementById('summaryGoalLabel').textContent = formatLiters(rec.goal);
+      const remEl = document.getElementById('summaryRemainingLabel');
+      if (rec.drank >= rec.goal) {
+        remEl.textContent = `cel osiągnięty (+${(rec.drank - rec.goal).toFixed(2).replace('.', ',')} L)`;
+        remEl.className = 'good';
+      } else {
+        remEl.textContent = formatLiters(remaining);
+        remEl.className = '';
+      }
+
+      const waterRecs = Object.values(waterByDate).map(normalizeWaterRecord);
+      const wAvg = avg(waterRecs.map(r => r.drank));
       document.getElementById('kpiWaterAvg').textContent = wAvg !== null ? formatLiters(wAvg) : '—';
-      document.getElementById('kpiWaterAvgSub').textContent = `${waterVals.length} dni z wpisem`;
+      document.getElementById('kpiWaterAvgSub').textContent = `${waterRecs.length} dni z wpisem`;
     }
 
     function renderWeightTable() {
@@ -515,14 +595,15 @@
       const dates = Object.keys(waterByDate).sort((a, b) => b.localeCompare(a));
       const tbody = document.getElementById('waterTableBody');
       tbody.innerHTML = dates.map(d => {
-        const liters = Number(waterByDate[d] || 0);
-        const diff = liters - waterGoal;
+        const rec = normalizeWaterRecord(waterByDate[d]);
+        const diff = rec.drank - rec.goal;
         const sign = diff >= 0 ? '+' : '';
         const cls = diff >= 0 ? 'good' : 'subtitle';
         return `
           <tr>
             <td>${formatDatePl(d)}</td>
-            <td><strong>${formatLiters(liters)}</strong></td>
+            <td><strong>${formatLiters(rec.drank)}</strong></td>
+            <td>${formatLiters(rec.goal)}</td>
             <td class="${cls}">${sign}${diff.toFixed(2).replace('.', ',')} L</td>
             <td><button type="button" class="danger" onclick="deleteWater('${d}')">Usuń</button></td>
           </tr>
@@ -536,6 +617,7 @@
       const textColor = isLight ? '#0f172a' : '#e2e8f0';
       const weightColor = isLight ? '#0284c7' : '#38bdf8';
       const waterColor = isLight ? '#0ea5e9' : '#7dd3fc';
+      const goalColor = isLight ? '#7c3aed' : '#a78bfa';
 
       const filter = document.getElementById('filterPeriod').value;
       const chrono = sortChronological(entries).filter(e => filter === 'all' || e.period === filter);
@@ -565,17 +647,30 @@
       });
 
       const waterDates = Object.keys(waterByDate).sort((a, b) => a.localeCompare(b));
+      const waterRecs = waterDates.map(d => normalizeWaterRecord(waterByDate[d]));
+
       if (waterChart) waterChart.destroy();
       waterChart = new Chart(document.getElementById('waterChart').getContext('2d'), {
         type: 'bar',
         data: {
           labels: waterDates.map(formatDatePl),
-          datasets: [{
-            label: 'Woda (L)',
-            data: waterDates.map(d => Number(waterByDate[d] || 0)),
-            backgroundColor: waterColor,
-            borderRadius: 6
-          }]
+          datasets: [
+            {
+              label: 'Wypito (L)',
+              data: waterRecs.map(r => r.drank),
+              backgroundColor: waterColor,
+              borderRadius: 6
+            },
+            {
+              type: 'line',
+              label: 'Cel dnia (L)',
+              data: waterRecs.map(r => r.goal),
+              borderColor: goalColor,
+              backgroundColor: goalColor,
+              tension: 0.15,
+              pointRadius: 3
+            }
+          ]
         },
         options: {
           responsive: true,
@@ -603,14 +698,19 @@
 
     window.deleteWater = function(date) {
       delete waterByDate[date];
+      syncWaterFormToDate(getSelectedWaterDate());
       renderAll();
     };
 
-    function addWaterToDate(date, amount, mode = 'add') {
-      const prev = Number(waterByDate[date] || 0);
-      const next = mode === 'set' ? Math.max(0, amount) : Math.max(0, +(prev + amount).toFixed(3));
-      waterByDate[date] = next;
-      document.getElementById('waterStatus').textContent = `${formatDatePl(date)}: ${formatLiters(next)}`;
+    function saveWaterForDate(date, amount, mode = 'set', customGoal = null) {
+      const existing = normalizeWaterRecord(waterByDate[date]);
+      const goal = Number.isFinite(customGoal) && customGoal > 0 ? customGoal : existing.goal;
+      const drank = mode === 'add'
+        ? Math.max(0, +(existing.drank + amount).toFixed(3))
+        : Math.max(0, +amount.toFixed(3));
+      waterByDate[date] = { drank, goal };
+      document.getElementById('waterStatus').textContent =
+        `${formatDatePl(date)}: wypito ${formatLiters(drank)} / cel ${formatLiters(goal)}`;
       renderAll();
     }
 
@@ -626,28 +726,36 @@
       renderAll();
     });
 
+    document.getElementById('waterDateInput').addEventListener('change', e => {
+      syncWaterFormToDate(e.target.value);
+      computeKpis();
+    });
+
     document.getElementById('waterForm').addEventListener('submit', e => {
       e.preventDefault();
       const date = document.getElementById('waterDateInput').value;
+      const goal = parseFloat(document.getElementById('waterDayGoalInput').value);
       const amount = parseFloat(document.getElementById('waterAmountInput').value);
       const mode = document.getElementById('waterModeInput').value;
       if (!date || Number.isNaN(amount)) return;
-      addWaterToDate(date, amount, mode);
-      document.getElementById('waterAmountInput').value = '';
+      saveWaterForDate(date, amount, mode, goal);
+      if (mode === 'add') document.getElementById('waterAmountInput').value = '';
     });
 
     document.querySelectorAll('[data-add-water]').forEach(btn => {
       btn.addEventListener('click', () => {
-        const date = document.getElementById('waterDateInput').value || todayIso();
+        const date = getSelectedWaterDate();
+        const goal = parseFloat(document.getElementById('waterDayGoalInput').value);
         const amount = parseFloat(btn.dataset.addWater);
-        addWaterToDate(date, amount, 'add');
+        saveWaterForDate(date, amount, 'add', goal);
       });
     });
 
-    document.getElementById('waterGoalInput').addEventListener('change', e => {
+    document.getElementById('waterDefaultGoalInput').addEventListener('change', e => {
       const val = parseFloat(e.target.value);
       if (Number.isFinite(val) && val > 0) {
-        waterGoal = val;
+        waterDefaultGoal = val;
+        syncWaterFormToDate(getSelectedWaterDate());
         renderAll();
       }
     });
@@ -658,7 +766,7 @@
       let waterAdded = 0;
 
       const weightRegex = /^(\d{2})\.(\d{2})\.(\d{4})\s+(rano|wiecz[oó]r)\s*:?\s*([0-9]+(?:[.,][0-9]+)?)\s*(?:kg)?$/i;
-      const waterRegex = /^(\d{2})\.(\d{2})\.(\d{4})\s+woda\s*:?\s*([0-9]+(?:[.,][0-9]+)?)\s*(?:l|litr[óo]w?)?$/i;
+      const waterRegex = /^(\d{2})\.(\d{2})\.(\d{4})\s+woda\s*:?\s*([0-9]+(?:[.,][0-9]+)?)\s*(?:l|litr[óo]w?)?(?:\s*\/\s*cel\s*([0-9]+(?:[.,][0-9]+)?)\s*(?:l)?)?$/i;
 
       for (const line of lines) {
         const mw = line.match(weightRegex);
@@ -675,14 +783,16 @@
         const mWater = line.match(waterRegex);
         if (mWater) {
           const iso = `${mWater[3]}-${mWater[2]}-${mWater[1]}`;
-          const liters = parseFloat(mWater[4].replace(',', '.'));
-          if (!Number.isNaN(liters)) {
-            waterByDate[iso] = liters;
+          const drank = parseFloat(mWater[4].replace(',', '.'));
+          const goal = mWater[5] ? parseFloat(mWater[5].replace(',', '.')) : waterDefaultGoal;
+          if (!Number.isNaN(drank)) {
+            waterByDate[iso] = { drank, goal: Number.isFinite(goal) && goal > 0 ? goal : waterDefaultGoal };
             waterAdded++;
           }
         }
       }
       document.getElementById('bulkStatus').textContent = `Zaimportowano: ${weightAdded} wag, ${waterAdded} wpisów wody.`;
+      syncWaterFormToDate(getSelectedWaterDate());
       renderAll();
     });
 
@@ -708,7 +818,8 @@
 
     document.getElementById('resetDemoBtn').addEventListener('click', () => {
       entries = SEED_ENTRIES.map(x => ({ ...x, id: crypto.randomUUID() }));
-      waterByDate = { ...SEED_WATER };
+      waterByDate = structuredClone(SEED_WATER);
+      syncWaterFormToDate(getSelectedWaterDate());
       renderAll();
     });
 
@@ -716,6 +827,7 @@
       if (!confirm('Usunąć wszystkie pomiary wagi i wody?')) return;
       entries = [];
       waterByDate = {};
+      syncWaterFormToDate(getSelectedWaterDate());
       renderAll();
     });
 
@@ -730,14 +842,17 @@
     }
 
     document.getElementById('exportJsonBtn').addEventListener('click', () => {
-      const payload = { entries, waterByDate, waterGoal };
+      const payload = { entries, waterByDate, waterDefaultGoal };
       downloadFile('dziennik-wagi-i-wody.json', JSON.stringify(payload, null, 2), 'application/json');
     });
 
     document.getElementById('exportCsvBtn').addEventListener('click', () => {
-      const rows = ['typ,data,pora_lub_jednostka,wartosc'];
+      const rows = ['typ,data,pora_lub_cel,wartosc'];
       sortChronological(entries).forEach(e => rows.push(`waga,${e.date},${e.period},${e.weight}`));
-      Object.keys(waterByDate).sort().forEach(d => rows.push(`woda,${d},L,${waterByDate[d]}`));
+      Object.keys(waterByDate).sort().forEach(d => {
+        const rec = normalizeWaterRecord(waterByDate[d]);
+        rows.push(`woda,${d},cel_${rec.goal}L,${rec.drank}`);
+      });
       downloadFile('dziennik-wagi-i-wody.csv', rows.join('\n'), 'text/csv;charset=utf-8');
     });
 
@@ -754,10 +869,16 @@
           entries = data;
         } else if (data && typeof data === 'object') {
           if (Array.isArray(data.entries)) entries = data.entries;
-          if (data.waterByDate && typeof data.waterByDate === 'object') waterByDate = data.waterByDate;
-          if (Number.isFinite(Number(data.waterGoal)) && Number(data.waterGoal) > 0) waterGoal = Number(data.waterGoal);
+          const g = Number(data.waterDefaultGoal ?? data.waterGoal);
+          if (Number.isFinite(g) && g > 0) waterDefaultGoal = g;
+          if (data.waterByDate && typeof data.waterByDate === 'object') {
+            const out = {};
+            for (const [d, v] of Object.entries(data.waterByDate)) out[d] = normalizeWaterRecord(v);
+            waterByDate = out;
+          }
         }
-        document.getElementById('waterGoalInput').value = waterGoal;
+        document.getElementById('waterDefaultGoalInput').value = waterDefaultGoal;
+        syncWaterFormToDate(getSelectedWaterDate());
         renderAll();
       } catch {
         alert('Nieprawidłowy plik JSON.');
@@ -771,7 +892,8 @@
     const today = todayIso();
     document.getElementById('dateInput').value = today;
     document.getElementById('waterDateInput').value = today;
-    document.getElementById('waterGoalInput').value = waterGoal;
+    document.getElementById('waterDefaultGoalInput').value = waterDefaultGoal;
+    syncWaterFormToDate(today);
     renderAll();
   </script>
 </body>
