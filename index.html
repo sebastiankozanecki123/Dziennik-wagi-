@@ -209,7 +209,6 @@
           <input id="importJsonInput" type="file" accept=".json" style="display:none;" />
           <button id="importJsonBtn" type="button">Import JSON</button>
         </label>
-        <button id="resetDemoBtn" type="button">Przywróć startowe</button>
         <button id="clearBtn" type="button" class="danger">Wyczyść wszystko</button>
       </div>
     </header>
@@ -476,7 +475,7 @@
             <option value="all">Wszystkie dyscypliny</option>
           </select>
           <span class="subtitle" id="garminSyncStatus">oczekiwanie na activities.json…</span>
-          <button id="refreshGarminBtn" type="button">Odśwież</button>
+          <button id="refreshGarminBtn" type="button" class="primary">Odśwież / Sync Garmin</button><button id="garminConfigBtn" type="button">Konfiguracja sync</button>
         </div>
       </div>
 
@@ -545,6 +544,7 @@
     const WATER_KEY = 'dziennik_wagi_water_v2';
     const WATER_GOAL_KEY = 'dziennik_wagi_water_goal_v1';
     const THEME_KEY = 'dziennik_wagi_theme_v1';
+    const GARMIN_CFG_KEY = 'dziennik_garmin_sync_cfg_v1';
     const AGE_KEY = 'dziennik_wagi_age_v1';
     const SEX_KEY = 'dziennik_wagi_sex_v1';
     const HEIGHT_CM = 190;
@@ -1051,6 +1051,81 @@
       `).join('') || '<tr><td colspan="6" class="subtitle">Brak treningów dla wybranego filtra.</td></tr>';
     }
 
+    function loadGarminConfig() {
+      try {
+        const raw = localStorage.getItem(GARMIN_CFG_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return {
+          owner: parsed.owner || '',
+          repo: parsed.repo || '',
+          workflow: parsed.workflow || 'sync-garmin.yml',
+          ref: parsed.ref || 'main',
+          token: parsed.token || ''
+        };
+      } catch {
+        return { owner: '', repo: '', workflow: 'sync-garmin.yml', ref: 'main', token: '' };
+      }
+    }
+
+    function openGarminConfigPrompt() {
+      const cfg = loadGarminConfig();
+      const owner = prompt('GitHub owner (np. nazwa-uzytkownika):', cfg.owner);
+      if (owner === null) return;
+      const repo = prompt('Nazwa repozytorium (np. dziennik-wagi):', cfg.repo);
+      if (repo === null) return;
+      const workflow = prompt('Plik workflow (np. sync-garmin.yml):', cfg.workflow || 'sync-garmin.yml');
+      if (workflow === null) return;
+      const ref = prompt('Gałąź (np. main):', cfg.ref || 'main');
+      if (ref === null) return;
+      const token = prompt('GitHub Fine-grained PAT (uprawnienie Actions: Read & Write; zostaw puste aby wyczyścić):', cfg.token || '');
+      if (token === null) return;
+      localStorage.setItem(GARMIN_CFG_KEY, JSON.stringify({
+        owner: owner.trim(),
+        repo: repo.trim(),
+        workflow: (workflow || 'sync-garmin.yml').trim(),
+        ref: (ref || 'main').trim(),
+        token: token.trim()
+      }));
+      document.getElementById('garminSyncStatus').textContent = 'Zapisano konfigurację sync Garmin.';
+    }
+
+    async function triggerGarminWorkflowAndReload() {
+      const statusEl = document.getElementById('garminSyncStatus');
+      const btn = document.getElementById('refreshGarminBtn');
+      const cfg = loadGarminConfig();
+      btn.disabled = true;
+
+      try {
+        if (cfg.owner && cfg.repo && cfg.token) {
+          statusEl.textContent = 'Wysyłanie żądania synchronizacji do GitHub Actions…';
+          const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/actions/workflows/${encodeURIComponent(cfg.workflow)}/dispatches`;
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: {
+              'Authorization': `Bearer ${cfg.token}`,
+              'Accept': 'application/vnd.github+json',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ ref: cfg.ref || 'main' })
+          });
+          if (!res.ok) {
+            const errText = await res.text().catch(() => '');
+            throw new Error(`GitHub Actions HTTP ${res.status}${errText ? `: ${errText.slice(0, 120)}` : ''}`);
+          }
+          statusEl.textContent = 'Workflow uruchomiony! Odświeżanie activities.json za kilka sekund…';
+          await new Promise(r => setTimeout(r, 4000));
+        } else {
+          statusEl.textContent = 'Brak tokenu GitHub Actions — przeładowuję lokalny activities.json…';
+        }
+        await loadGarminActivities();
+      } catch (err) {
+        statusEl.textContent = `Błąd sync: ${err.message}. Przeładowuję activities.json…`;
+        await loadGarminActivities();
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
     async function loadGarminActivities() {
       const statusEl = document.getElementById('garminSyncStatus');
       const kpiCount = document.getElementById('kpiGarminCount');
@@ -1059,8 +1134,9 @@
         const res = await fetch(`./activities.json?t=${Date.now()}`, { cache: 'no-store' });
         if (!res.ok) throw new Error('Brak activities.json');
         const data = await res.json();
-        garminActivities = Array.isArray(data.activities) ? data.activities : [];
-        const updatedLabel = data.updated_at
+        const rawList = Array.isArray(data) ? data : (Array.isArray(data.activities) ? data.activities : []);
+        garminActivities = rawList;
+        const updatedLabel = data && data.updated_at
           ? new Date(data.updated_at).toLocaleString('pl-PL')
           : 'brak daty';
         statusEl.textContent = `Garmin sync: ${updatedLabel} (${garminActivities.length})`;
@@ -1072,7 +1148,7 @@
         renderGarminSection();
       } catch {
         garminActivities = [];
-        statusEl.textContent = 'Uruchom workflow „Sync Garmin Activities” w Actions.';
+        statusEl.textContent = 'Brak activities.json — kliknij „Konfiguracja sync” lub uruchom workflow w Actions.';
         kpiCount.textContent = '—';
         kpiSub.textContent = 'brak activities.json';
         updateGarminFilterOptions();
@@ -1308,7 +1384,8 @@
       }
     });
 
-    document.getElementById('refreshGarminBtn').addEventListener('click', loadGarminActivities);
+    document.getElementById('refreshGarminBtn').addEventListener('click', triggerGarminWorkflowAndReload);
+    document.getElementById('garminConfigBtn').addEventListener('click', openGarminConfigPrompt);
     document.getElementById('garminYearFilter').addEventListener('change', renderGarminSection);
     document.getElementById('garminTypeFilter').addEventListener('change', renderGarminSection);
 
@@ -1366,13 +1443,6 @@
       document.body.classList.toggle('light');
       localStorage.setItem(THEME_KEY, document.body.classList.contains('light') ? 'light' : 'dark');
       renderCharts();
-    });
-
-    document.getElementById('resetDemoBtn').addEventListener('click', () => {
-      entries = SEED_ENTRIES.map(x => ({ ...x, id: crypto.randomUUID() }));
-      waterByDate = structuredClone(SEED_WATER);
-      syncWaterFormToDate(getSelectedWaterDate());
-      renderAll();
     });
 
     document.getElementById('clearBtn').addEventListener('click', () => {
