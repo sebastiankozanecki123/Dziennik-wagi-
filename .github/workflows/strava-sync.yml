@@ -1,0 +1,85 @@
+name: Sync Strava Activities
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch and refresh Strava activities
+        env:
+          STRAVA_CLIENT_ID: ${{ secrets.STRAVA_CLIENT_ID }}
+          STRAVA_CLIENT_SECRET: ${{ secrets.STRAVA_CLIENT_SECRET }}
+          STRAVA_REFRESH_TOKEN: ${{ secrets.STRAVA_REFRESH_TOKEN }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, urllib.parse, urllib.request
+
+          client_id = os.environ["STRAVA_CLIENT_ID"]
+          client_secret = os.environ["STRAVA_CLIENT_SECRET"]
+          refresh_token = os.environ["STRAVA_REFRESH_TOKEN"]
+
+          token_data = urllib.parse.urlencode({
+              "client_id": client_id,
+              "client_secret": client_secret,
+              "grant_type": "refresh_token",
+              "refresh_token": refresh_token,
+          }).encode()
+
+          token_req = urllib.request.Request(
+              "https://www.strava.com/api/v3/oauth/token",
+              data=token_data,
+              method="POST",
+          )
+          with urllib.request.urlopen(token_req, timeout=20) as resp:
+              tokens = json.loads(resp.read().decode())
+
+          access_token = tokens["access_token"]
+
+          activities = []
+          page = 1
+          while True:
+              url = f"https://www.strava.com/api/v3/athlete/activities?per_page=100&page={page}"
+              req = urllib.request.Request(url, headers={"Authorization": f"Bearer {access_token}"})
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  batch = json.loads(resp.read().decode())
+              if not batch:
+                  break
+              for a in batch:
+                  activities.append({
+                      "id": a.get("id"),
+                      "date": (a.get("start_date_local") or "")[:10],
+                      "name": a.get("name") or "Trening",
+                      "type": a.get("sport_type") or a.get("type") or "Workout",
+                      "moving_time_min": round((a.get("moving_time") or 0) / 60, 1),
+                      "distance_km": round((a.get("distance") or 0) / 1000, 2),
+                      "calories": a.get("calories"),
+                  })
+              page += 1
+
+          payload = {
+              "updated_at": __import__("datetime").datetime.utcnow().isoformat() + "Z",
+              "activities": activities,
+          }
+          with open("activities.json", "w", encoding="utf-8") as f:
+              json.dump(payload, f, ensure_ascii=False, indent=2)
+          EOF
+
+      - name: Commit activities.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add activities.json
+          if ! git diff --staged --quiet; then
+            git commit -m "Sync Strava activities"
+            git push
+          fi
