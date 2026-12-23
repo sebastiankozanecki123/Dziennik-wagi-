@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dziennik Wagi, Nawodnienia i Treningów</title>
+  <title>Dziennik Wagi, Nawodnienia i Treningów (Garmin)</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     :root {
@@ -171,7 +171,7 @@
     <header>
       <div>
         <h1>Dziennik Wagi, Nawodnienia i Treningów</h1>
-        <div class="subtitle">Pomiary masy ciała, dzienne spożycie wody (L), cele na dzień oraz treningi ze Stravy</div>
+        <div class="subtitle">Pomiary masy ciała, dzienne spożycie wody (L), cele na dzień oraz treningi z Garmin Connect</div>
       </div>
       <div class="toolbar">
         <button id="themeBtn" type="button">Motyw jasny/ciemny</button>
@@ -220,9 +220,9 @@
         <div class="kpi-sub" id="kpiWaterAvgSub">0 dni z wpisem</div>
       </div>
       <div class="card">
-        <div class="kpi-label">Treningi (Strava)</div>
-        <div class="kpi-value" id="kpiStravaCount">—</div>
-        <div class="kpi-sub" id="kpiStravaSub">brak synchronizacji</div>
+        <div class="kpi-label">Treningi (Garmin)</div>
+        <div class="kpi-value" id="kpiGarminCount">—</div>
+        <div class="kpi-sub" id="kpiGarminSub">brak synchronizacji</div>
       </div>
     </section>
 
@@ -362,10 +362,13 @@
 
     <section class="card" style="margin-top:18px;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-        <h2 style="margin:0;font-size:1.05rem;">Treningi (Strava — auto-sync)</h2>
+        <h2 style="margin:0;font-size:1.05rem;">Treningi (Garmin Connect — auto-sync)</h2>
         <div class="toolbar" style="align-items:center;">
-          <span class="subtitle" id="stravaSyncStatus">oczekiwanie na activities.json…</span>
-          <button id="refreshStravaBtn" type="button">Odśwież</button>
+          <select id="garminTypeFilter">
+            <option value="all">Wszystkie dyscypliny</option>
+          </select>
+          <span class="subtitle" id="garminSyncStatus">oczekiwanie na activities.json…</span>
+          <button id="refreshGarminBtn" type="button">Odśwież</button>
         </div>
       </div>
       <div class="table-wrap">
@@ -374,13 +377,13 @@
             <tr>
               <th>Data</th>
               <th>Nazwa</th>
-              <th>Typ</th>
+              <th>Dyscyplina</th>
               <th>Czas</th>
               <th>Dystans</th>
               <th>Kalorie</th>
             </tr>
           </thead>
-          <tbody id="stravaTableBody"></tbody>
+          <tbody id="garminTableBody"></tbody>
         </table>
       </div>
     </section>
@@ -391,6 +394,24 @@
     const WATER_KEY = 'dziennik_wagi_water_v2';
     const WATER_GOAL_KEY = 'dziennik_wagi_water_goal_v1';
     const THEME_KEY = 'dziennik_wagi_theme_v1';
+
+    const GARMIN_TYPE_LABELS = {
+      running: 'Bieg',
+      trail_running: 'Bieg terenowy',
+      treadmill_running: 'Bieżnia',
+      cycling: 'Rower',
+      indoor_cycling: 'Rower stacjonarny',
+      walking: 'Spacer',
+      hiking: 'Wędrówka',
+      swimming: 'Pływanie',
+      strength_training: 'Siłownia',
+      cardio_training: 'Cardio',
+      indoor_soccer: 'Futsal / Halówka',
+      soccer: 'Piłka nożna',
+      yoga: 'Joga',
+      breathwork: 'Oddech',
+      workout: 'Trening'
+    };
 
     const SEED_ENTRIES = [
       { id: crypto.randomUUID(), date: '2026-12-21', period: 'wieczór', weight: 95.3 },
@@ -407,10 +428,18 @@
     let entries = loadEntries();
     let waterDefaultGoal = loadWaterDefaultGoal();
     let waterByDate = loadWater();
+    let garminActivities = [];
     let sortKey = 'date';
     let sortAsc = true;
     let weightChart;
     let waterChart;
+
+    function formatGarminType(rawType) {
+      if (!rawType) return 'Trening';
+      const key = String(rawType).toLowerCase();
+      if (GARMIN_TYPE_LABELS[key]) return GARMIN_TYPE_LABELS[key];
+      return key.replace(/_/g, ' ').replace(/^./, c => c.toUpperCase());
+    }
 
     function loadEntries() {
       try {
@@ -714,39 +743,62 @@
       });
     }
 
-    async function loadStravaActivities() {
-      const statusEl = document.getElementById('stravaSyncStatus');
-      const tbody = document.getElementById('stravaTableBody');
-      const kpiCount = document.getElementById('kpiStravaCount');
-      const kpiSub = document.getElementById('kpiStravaSub');
+    function updateGarminFilterOptions() {
+      const select = document.getElementById('garminTypeFilter');
+      const prevValue = select.value;
+      const types = [...new Set(garminActivities.map(a => String(a.type || 'workout').toLowerCase()))].sort();
+      select.innerHTML = '<option value="all">Wszystkie dyscypliny</option>' +
+        types.map(t => `<option value="${t}">${formatGarminType(t)}</option>`).join('');
+      if (types.includes(prevValue)) select.value = prevValue;
+    }
+
+    function renderGarminTable() {
+      const tbody = document.getElementById('garminTableBody');
+      const selectedType = document.getElementById('garminTypeFilter').value;
+      const filtered = garminActivities.filter(a => {
+        if (selectedType === 'all') return true;
+        return String(a.type || 'workout').toLowerCase() === selectedType;
+      });
+
+      tbody.innerHTML = filtered.slice(0, 50).map(a => `
+        <tr>
+          <td>${formatDatePl(a.date)}</td>
+          <td><strong>${a.name || 'Trening'}</strong></td>
+          <td><span class="badge">${formatGarminType(a.type)}</span></td>
+          <td>${a.moving_time_min ?? 0} min</td>
+          <td>${a.distance_km ?? 0} km</td>
+          <td>${a.calories ? `${Math.round(a.calories)} kcal` : '—'}</td>
+        </tr>
+      `).join('') || '<tr><td colspan="6" class="subtitle">Brak treningów dla wybranego filtra.</td></tr>';
+    }
+
+    async function loadGarminActivities() {
+      const statusEl = document.getElementById('garminSyncStatus');
+      const kpiCount = document.getElementById('kpiGarminCount');
+      const kpiSub = document.getElementById('kpiGarminSub');
       try {
         const res = await fetch(`./activities.json?t=${Date.now()}`, { cache: 'no-store' });
         if (!res.ok) throw new Error('Brak activities.json');
         const data = await res.json();
-        const list = Array.isArray(data.activities) ? data.activities : [];
+        garminActivities = Array.isArray(data.activities) ? data.activities : [];
         const updatedLabel = data.updated_at
           ? new Date(data.updated_at).toLocaleString('pl-PL')
           : 'brak daty';
-        statusEl.textContent = `Synchronizacja: ${updatedLabel} (${list.length} treningów)`;
-        kpiCount.textContent = String(list.length);
-        const totalMin = list.reduce((s, a) => s + Number(a.moving_time_min || 0), 0);
-        kpiSub.textContent = `${Math.round(totalMin)} min łącznie`;
-
-        tbody.innerHTML = list.slice(0, 50).map(a => `
-          <tr>
-            <td>${formatDatePl(a.date)}</td>
-            <td><strong>${a.name || 'Trening'}</strong></td>
-            <td><span class="badge">${a.type || 'Workout'}</span></td>
-            <td>${a.moving_time_min ?? 0} min</td>
-            <td>${a.distance_km ?? 0} km</td>
-            <td>${a.calories ? `${Math.round(a.calories)} kcal` : '—'}</td>
-          </tr>
-        `).join('') || '<tr><td colspan="6" class="subtitle">Brak zapisanych treningów.</td></tr>';
+        statusEl.textContent = `Garmin sync: ${updatedLabel} (${garminActivities.length})`;
+        kpiCount.textContent = String(garminActivities.length);
+        const totalMin = garminActivities.reduce((s, a) => s + Number(a.moving_time_min || 0), 0);
+        const totalKm = garminActivities.reduce((s, a) => s + Number(a.distance_km || 0), 0);
+        kpiSub.textContent = `${Math.round(totalMin)} min · ${totalKm.toFixed(1).replace('.', ',')} km`;
+        updateGarminFilterOptions();
+        renderGarminTable();
       } catch {
-        statusEl.textContent = 'Uruchom workflow „Sync Strava Activities” w zakładce Actions.';
+        garminActivities = [];
+        statusEl.textContent = 'Uruchom workflow „Sync Garmin Activities” w Actions.';
         kpiCount.textContent = '—';
         kpiSub.textContent = 'brak activities.json';
-        tbody.innerHTML = '<tr><td colspan="6" class="subtitle">Nie znaleziono pliku activities.json w repozytorium.</td></tr>';
+        updateGarminFilterOptions();
+        document.getElementById('garminTableBody').innerHTML =
+          '<tr><td colspan="6" class="subtitle">Nie znaleziono pliku activities.json w repozytorium.</td></tr>';
       }
     }
 
@@ -827,7 +879,8 @@
       }
     });
 
-    document.getElementById('refreshStravaBtn').addEventListener('click', loadStravaActivities);
+    document.getElementById('refreshGarminBtn').addEventListener('click', loadGarminActivities);
+    document.getElementById('garminTypeFilter').addEventListener('change', renderGarminTable);
 
     document.getElementById('parseBulkBtn').addEventListener('click', () => {
       const lines = document.getElementById('bulkInput').value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
@@ -964,7 +1017,7 @@
     document.getElementById('waterDefaultGoalInput').value = waterDefaultGoal;
     syncWaterFormToDate(today);
     renderAll();
-    loadStravaActivities();
+    loadGarminActivities();
   </script>
 </body>
 </html>
