@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dziennik Wagi i Nawodnienia</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #475569;
+      --accent: #38bdf8;
+      --accent-2: #a78bfa;
+      --good: #4ade80;
+      --warn: #facc15;
+      --bad: #f87171;
+    }
+    body.light {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #0284c7;
+      --accent-2: #7c3aed;
+      --good: #16a34a;
+      --warn: #ca8a04;
+      --bad: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px;
+    }
+    .container { max-width: 1160px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      justify-content: space-between; align-items: center;
+      margin-bottom: 20px;
+    }
+    h1 { margin: 0; font-size: 1.6rem; }
+    .subtitle { color: var(--muted); font-size: 0.9rem; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
+    button, select, input, textarea {
+      font: inherit;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+    button {
+      cursor: pointer;
+      background: var(--surface-2);
+      transition: opacity 0.15s ease;
+    }
+    button:hover { opacity: 0.9; }
+    button.primary {
+      background: var(--accent);
+      color: #082f49;
+      border-color: transparent;
+      font-weight: 600;
+    }
+    button.water-btn {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent);
+      color: var(--text);
+      font-weight: 600;
+    }
+    button.danger {
+      background: transparent;
+      color: var(--bad);
+      border-color: var(--bad);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .kpi-label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.45rem; font-weight: 700; margin-top: 4px; }
+    .kpi-sub { color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
+    form.row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+    label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--muted); }
+    textarea { width: 100%; min-height: 110px; resize: vertical; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+    th { color: var(--muted); font-weight: 600; cursor: pointer; user-select: none; }
+    .pos { color: var(--bad); }
+    .neg { color: var(--good); }
+    .good { color: var(--good); }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      background: var(--surface-2);
+    }
+    .status { font-size: 0.85rem; color: var(--good); min-height: 1.2em; margin-top: 8px; }
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .water-quick {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Dziennik Wagi i Nawodnienia</h1>
+        <div class="subtitle">Pomiary masy ciała, dzienne spożycie wody (L), wahania dobowe, wykresy oraz eksport/import</div>
+      </div>
+      <div class="toolbar">
+        <button id="themeBtn" type="button">Motyw jasny/ciemny</button>
+        <button id="exportJsonBtn" type="button">Eksport JSON</button>
+        <button id="exportCsvBtn" type="button">Eksport CSV</button>
+        <label style="margin:0;">
+          <span style="display:none;">Import JSON</span>
+          <input id="importJsonInput" type="file" accept=".json" style="display:none;" />
+          <button id="importJsonBtn" type="button">Import JSON</button>
+        </label>
+        <button id="resetDemoBtn" type="button">Przywróć startowe</button>
+        <button id="clearBtn" type="button" class="danger">Wyczyść wszystko</button>
+      </div>
+    </header>
+
+    <section class="grid" id="kpiGrid">
+      <div class="card">
+        <div class="kpi-label">Średnia poranna</div>
+        <div class="kpi-value" id="kpiMorning">—</div>
+        <div class="kpi-sub" id="kpiMorningSub">brak danych</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Średnia wieczorna</div>
+        <div class="kpi-value" id="kpiEvening">—</div>
+        <div class="kpi-sub" id="kpiEveningSub">brak danych</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Ostatni spadek nocny</div>
+        <div class="kpi-value" id="kpiNight">—</div>
+        <div class="kpi-sub" id="kpiNightSub">wieczór → rano</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Ostatni przyrost dzienny</div>
+        <div class="kpi-value" id="kpiDay">—</div>
+        <div class="kpi-sub" id="kpiDaySub">rano → wieczór</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Woda dzisiaj</div>
+        <div class="kpi-value" id="kpiWaterToday">0,00 L</div>
+        <div class="kpi-sub" id="kpiWaterGoalSub">cel: 2,00 L</div>
+        <div class="progress-bar"><div class="progress-fill" id="waterProgress"></div></div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Średnia wody (L/dzień)</div>
+        <div class="kpi-value" id="kpiWaterAvg">—</div>
+        <div class="kpi-sub" id="kpiWaterAvgSub">0 dni z wpisem</div>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="card">
+        <h2 style="margin:0 0 12px;font-size:1.05rem;">Dodaj pomiar wagi</h2>
+        <form id="entryForm" class="row">
+          <label>
+            Data
+            <input type="date" id="dateInput" required />
+          </label>
+          <label>
+            Pora dnia
+            <select id="periodInput">
+              <option value="rano">rano</option>
+              <option value="wieczór">wieczór</option>
+            </select>
+          </label>
+          <label>
+            Waga (kg)
+            <input type="number" id="weightInput" step="0.05" min="30" max="300" placeholder="np. 93.85" required />
+          </label>
+          <button type="submit" class="primary">Dodaj wagę</button>
+        </form>
+        <div class="status" id="formStatus"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 12px;font-size:1.05rem;">Dzienne spożycie wody (litry)</h2>
+        <form id="waterForm" class="row">
+          <label>
+            Data
+            <input type="date" id="waterDateInput" required />
+          </label>
+          <label>
+            Ilość (L)
+            <input type="number" id="waterAmountInput" step="0.05" min="0" max="15" placeholder="np. 2.5" required />
+          </label>
+          <label>
+            Tryb zapisu
+            <select id="waterModeInput">
+              <option value="add">Dodaj do dnia</option>
+              <option value="set">Ustaw wartość dnia</option>
+            </select>
+          </label>
+          <button type="submit" class="primary">Zapisz wodę</button>
+        </form>
+        <div class="water-quick">
+          <span class="subtitle">Szybkie dodanie dla wybranej daty:</span>
+          <button type="button" class="water-btn" data-add-water="0.25">+0,25 L</button>
+          <button type="button" class="water-btn" data-add-water="0.5">+0,50 L</button>
+          <button type="button" class="water-btn" data-add-water="1.0">+1,00 L</button>
+          <label style="flex-direction:row;align-items:center;gap:6px;margin-left:auto;">
+            Cel (L):
+            <input type="number" id="waterGoalInput" step="0.25" min="0.5" max="10" style="width:82px;padding:5px 8px;" />
+          </label>
+        </div>
+        <div class="status" id="waterStatus"></div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-bottom:18px;">
+      <h2 style="margin:0 0 12px;font-size:1.05rem;">Szybkie wklejanie (waga i woda)</h2>
+      <textarea id="bulkInput" placeholder="21.12.2026 wieczór: 95,3 kg&#10;22.12.2026 rano: 93,6 kg&#10;22.12.2026 wieczór: 95,05 kg&#10;23.12.2026 rano: 93,85 kg&#10;23.12.2026 woda: 2,4 L"></textarea>
+      <div class="toolbar" style="margin-top:8px;">
+        <button id="parseBulkBtn" type="button" class="primary">Importuj wklejone</button>
+        <span class="subtitle" id="bulkStatus"></span>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <h2 style="margin:0;font-size:1.05rem;">Wykres wagi</h2>
+          <select id="filterPeriod">
+            <option value="all">Wszystkie pory</option>
+            <option value="rano">Tylko rano</option>
+            <option value="wieczór">Tylko wieczór</option>
+          </select>
+        </div>
+        <canvas id="weightChart" height="140"></canvas>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 10px;font-size:1.05rem;">Wykres wody (L / dzień)</h2>
+        <canvas id="waterChart" height="140"></canvas>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="card">
+        <h2 style="margin:0 0 12px;font-size:1.05rem;">Historia pomiarów wagi</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-sort="date">Data</th>
+                <th data-sort="period">Pora</th>
+                <th data-sort="weight">Waga</th>
+                <th>Zmiana</th>
+                <th>Akcja</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 12px;font-size:1.05rem;">Dziennik wody (po dacie)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Woda (L)</th>
+                <th>vs cel</th>
+                <th>Akcja</th>
+              </tr>
+            </thead>
+            <tbody id="waterTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'dziennik_wagi_entries_v1';
+    const WATER_KEY = 'dziennik_wagi_water_v1';
+    const WATER_GOAL_KEY = 'dziennik_wagi_water_goal_v1';
+    const THEME_KEY = 'dziennik_wagi_theme_v1';
+
+    const SEED_ENTRIES = [
+      { id: crypto.randomUUID(), date: '2026-12-21', period: 'wieczór', weight: 95.3 },
+      { id: crypto.randomUUID(), date: '2026-12-22', period: 'rano', weight: 93.6 },
+      { id: crypto.randomUUID(), date: '2026-12-22', period: 'wieczór', weight: 95.05 },
+      { id: crypto.randomUUID(), date: '2026-12-23', period: 'rano', weight: 93.85 }
+    ];
+
+    const SEED_WATER = {
+      '2026-12-21': 2.0,
+      '2026-12-22': 2.5
+    };
+
+    let entries = loadEntries();
+    let waterByDate = loadWater();
+    let waterGoal = loadWaterGoal();
+    let sortKey = 'date';
+    let sortAsc = true;
+    let weightChart;
+    let waterChart;
+
+    function loadEntries() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [...SEED_ENTRIES];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [...SEED_ENTRIES];
+      } catch {
+        return [...SEED_ENTRIES];
+      }
+    }
+
+    function loadWater() {
+      try {
+        const raw = localStorage.getItem(WATER_KEY);
+        if (!raw) return { ...SEED_WATER };
+        const parsed = JSON.parse(raw);
+        return parsed && typeof parsed === 'object' ? parsed : { ...SEED_WATER };
+      } catch {
+        return { ...SEED_WATER };
+      }
+    }
+
+    function loadWaterGoal() {
+      const val = parseFloat(localStorage.getItem(WATER_GOAL_KEY));
+      return Number.isFinite(val) && val > 0 ? val : 2.0;
+    }
+
+    function saveAll() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      localStorage.setItem(WATER_KEY, JSON.stringify(waterByDate));
+      localStorage.setItem(WATER_GOAL_KEY, String(waterGoal));
+    }
+
+    function periodRank(p) {
+      return p === 'rano' ? 0 : 1;
+    }
+
+    function sortChronological(list) {
+      return [...list].sort((a, b) => {
+        if (a.date !== b.date) return a.date.localeCompare(b.date);
+        return periodRank(a.period) - periodRank(b.period);
+      });
+    }
+
+    function formatDatePl(iso) {
+      const [y, m, d] = iso.split('-');
+      return `${d}.${m}.${y}`;
+    }
+
+    function formatKg(val) {
+      return `${val.toFixed(2).replace('.', ',')} kg`;
+    }
+
+    function formatLiters(val) {
+      return `${val.toFixed(2).replace('.', ',')} L`;
+    }
+
+    function formatDelta(val) {
+      const sign = val > 0 ? '+' : '';
+      return `${sign}${val.toFixed(2).replace('.', ',')} kg`;
+    }
+
+    function todayIso() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function computeKpis() {
+      const mornings = entries.filter(e => e.period === 'rano').map(e => e.weight);
+      const evenings = entries.filter(e => e.period === 'wieczór').map(e => e.weight);
+
+      const avg = arr => arr.length ? arr.reduce((s, x) => s + x, 0) / arr.length : null;
+      const mAvg = avg(mornings);
+      const eAvg = avg(evenings);
+
+      document.getElementById('kpiMorning').textContent = mAvg !== null ? formatKg(mAvg) : '—';
+      document.getElementById('kpiMorningSub').textContent = `${mornings.length} pomiarów`;
+      document.getElementById('kpiEvening').textContent = eAvg !== null ? formatKg(eAvg) : '—';
+      document.getElementById('kpiEveningSub').textContent = `${evenings.length} pomiarów`;
+
+      const chrono = sortChronological(entries);
+      let lastNight = null;
+      let lastDay = null;
+
+      for (let i = 1; i < chrono.length; i++) {
+        const prev = chrono[i - 1];
+        const curr = chrono[i];
+        const diff = curr.weight - prev.weight;
+        if (prev.period === 'wieczór' && curr.period === 'rano') {
+          lastNight = { diff, label: `${formatDatePl(prev.date)} → ${formatDatePl(curr.date)}` };
+        }
+        if (prev.period === 'rano' && curr.period === 'wieczór') {
+          lastDay = { diff, label: `${formatDatePl(prev.date)}` };
+        }
+      }
+
+      const nightEl = document.getElementById('kpiNight');
+      nightEl.textContent = lastNight ? formatDelta(lastNight.diff) : '—';
+      nightEl.className = 'kpi-value ' + (lastNight ? (lastNight.diff <= 0 ? 'neg' : 'pos') : '');
+      document.getElementById('kpiNightSub').textContent = lastNight ? lastNight.label : 'brak pary wieczór → rano';
+
+      const dayEl = document.getElementById('kpiDay');
+      dayEl.textContent = lastDay ? formatDelta(lastDay.diff) : '—';
+      dayEl.className = 'kpi-value ' + (lastDay ? (lastDay.diff <= 0 ? 'neg' : 'pos') : '');
+      document.getElementById('kpiDaySub').textContent = lastDay ? lastDay.label : 'brak pary rano → wieczór';
+
+      const todayWater = Number(waterByDate[todayIso()] || 0);
+      document.getElementById('kpiWaterToday').textContent = formatLiters(todayWater);
+      document.getElementById('kpiWaterGoalSub').textContent = `cel: ${formatLiters(waterGoal)}`;
+      const pct = Math.min(100, Math.max(0, (todayWater / Math.max(0.1, waterGoal)) * 100));
+      document.getElementById('waterProgress').style.width = `${pct}%`;
+
+      const waterVals = Object.values(waterByDate).map(Number).filter(v => Number.isFinite(v));
+      const wAvg = avg(waterVals);
+      document.getElementById('kpiWaterAvg').textContent = wAvg !== null ? formatLiters(wAvg) : '—';
+      document.getElementById('kpiWaterAvgSub').textContent = `${waterVals.length} dni z wpisem`;
+    }
+
+    function renderWeightTable() {
+      const chrono = sortChronological(entries);
+      const deltaMap = new Map();
+      for (let i = 0; i < chrono.length; i++) {
+        deltaMap.set(chrono[i].id, i === 0 ? null : chrono[i].weight - chrono[i - 1].weight);
+      }
+
+      const filter = document.getElementById('filterPeriod').value;
+      let rows = entries.filter(e => filter === 'all' || e.period === filter);
+
+      rows.sort((a, b) => {
+        let cmp = 0;
+        if (sortKey === 'date') cmp = a.date.localeCompare(b.date) || (periodRank(a.period) - periodRank(b.period));
+        else if (sortKey === 'period') cmp = periodRank(a.period) - periodRank(b.period) || a.date.localeCompare(b.date);
+        else if (sortKey === 'weight') cmp = a.weight - b.weight;
+        return sortAsc ? cmp : -cmp;
+      });
+
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = rows.map(r => {
+        const diff = deltaMap.get(r.id);
+        const diffText = diff === null || diff === undefined ? '—' : formatDelta(diff);
+        const diffClass = diff === null || diff === undefined ? '' : (diff <= 0 ? 'neg' : 'pos');
+        return `
+          <tr>
+            <td>${formatDatePl(r.date)}</td>
+            <td><span class="badge">${r.period}</span></td>
+            <td><strong>${formatKg(r.weight)}</strong></td>
+            <td class="${diffClass}">${diffText}</td>
+            <td><button type="button" class="danger" onclick="deleteEntry('${r.id}')">Usuń</button></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderWaterTable() {
+      const dates = Object.keys(waterByDate).sort((a, b) => b.localeCompare(a));
+      const tbody = document.getElementById('waterTableBody');
+      tbody.innerHTML = dates.map(d => {
+        const liters = Number(waterByDate[d] || 0);
+        const diff = liters - waterGoal;
+        const sign = diff >= 0 ? '+' : '';
+        const cls = diff >= 0 ? 'good' : 'subtitle';
+        return `
+          <tr>
+            <td>${formatDatePl(d)}</td>
+            <td><strong>${formatLiters(liters)}</strong></td>
+            <td class="${cls}">${sign}${diff.toFixed(2).replace('.', ',')} L</td>
+            <td><button type="button" class="danger" onclick="deleteWater('${d}')">Usuń</button></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderCharts() {
+      const isLight = document.body.classList.contains('light');
+      const gridColor = isLight ? 'rgba(15,23,42,0.1)' : 'rgba(148,163,184,0.18)';
+      const textColor = isLight ? '#0f172a' : '#e2e8f0';
+      const weightColor = isLight ? '#0284c7' : '#38bdf8';
+      const waterColor = isLight ? '#0ea5e9' : '#7dd3fc';
+
+      const filter = document.getElementById('filterPeriod').value;
+      const chrono = sortChronological(entries).filter(e => filter === 'all' || e.period === filter);
+
+      if (weightChart) weightChart.destroy();
+      weightChart = new Chart(document.getElementById('weightChart').getContext('2d'), {
+        type: 'line',
+        data: {
+          labels: chrono.map(e => `${formatDatePl(e.date)} (${e.period === 'rano' ? 'R' : 'W'})`),
+          datasets: [{
+            label: 'Waga (kg)',
+            data: chrono.map(e => e.weight),
+            borderColor: weightColor,
+            backgroundColor: weightColor,
+            tension: 0.25,
+            pointRadius: 3
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { labels: { color: textColor } } },
+          scales: {
+            x: { ticks: { color: textColor }, grid: { color: gridColor } },
+            y: { ticks: { color: textColor }, grid: { color: gridColor } }
+          }
+        }
+      });
+
+      const waterDates = Object.keys(waterByDate).sort((a, b) => a.localeCompare(b));
+      if (waterChart) waterChart.destroy();
+      waterChart = new Chart(document.getElementById('waterChart').getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: waterDates.map(formatDatePl),
+          datasets: [{
+            label: 'Woda (L)',
+            data: waterDates.map(d => Number(waterByDate[d] || 0)),
+            backgroundColor: waterColor,
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { labels: { color: textColor } } },
+          scales: {
+            x: { ticks: { color: textColor }, grid: { color: gridColor } },
+            y: { beginAtZero: true, ticks: { color: textColor }, grid: { color: gridColor } }
+          }
+        }
+      });
+    }
+
+    function renderAll() {
+      saveAll();
+      computeKpis();
+      renderWeightTable();
+      renderWaterTable();
+      renderCharts();
+    }
+
+    window.deleteEntry = function(id) {
+      entries = entries.filter(e => e.id !== id);
+      renderAll();
+    };
+
+    window.deleteWater = function(date) {
+      delete waterByDate[date];
+      renderAll();
+    };
+
+    function addWaterToDate(date, amount, mode = 'add') {
+      const prev = Number(waterByDate[date] || 0);
+      const next = mode === 'set' ? Math.max(0, amount) : Math.max(0, +(prev + amount).toFixed(3));
+      waterByDate[date] = next;
+      document.getElementById('waterStatus').textContent = `${formatDatePl(date)}: ${formatLiters(next)}`;
+      renderAll();
+    }
+
+    document.getElementById('entryForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const date = document.getElementById('dateInput').value;
+      const period = document.getElementById('periodInput').value;
+      const weight = parseFloat(document.getElementById('weightInput').value);
+      if (!date || Number.isNaN(weight)) return;
+      entries.push({ id: crypto.randomUUID(), date, period, weight });
+      document.getElementById('formStatus').textContent = `Dodano: ${formatDatePl(date)} ${period} — ${formatKg(weight)}`;
+      document.getElementById('weightInput').value = '';
+      renderAll();
+    });
+
+    document.getElementById('waterForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const date = document.getElementById('waterDateInput').value;
+      const amount = parseFloat(document.getElementById('waterAmountInput').value);
+      const mode = document.getElementById('waterModeInput').value;
+      if (!date || Number.isNaN(amount)) return;
+      addWaterToDate(date, amount, mode);
+      document.getElementById('waterAmountInput').value = '';
+    });
+
+    document.querySelectorAll('[data-add-water]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const date = document.getElementById('waterDateInput').value || todayIso();
+        const amount = parseFloat(btn.dataset.addWater);
+        addWaterToDate(date, amount, 'add');
+      });
+    });
+
+    document.getElementById('waterGoalInput').addEventListener('change', e => {
+      const val = parseFloat(e.target.value);
+      if (Number.isFinite(val) && val > 0) {
+        waterGoal = val;
+        renderAll();
+      }
+    });
+
+    document.getElementById('parseBulkBtn').addEventListener('click', () => {
+      const lines = document.getElementById('bulkInput').value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      let weightAdded = 0;
+      let waterAdded = 0;
+
+      const weightRegex = /^(\d{2})\.(\d{2})\.(\d{4})\s+(rano|wiecz[oó]r)\s*:?\s*([0-9]+(?:[.,][0-9]+)?)\s*(?:kg)?$/i;
+      const waterRegex = /^(\d{2})\.(\d{2})\.(\d{4})\s+woda\s*:?\s*([0-9]+(?:[.,][0-9]+)?)\s*(?:l|litr[óo]w?)?$/i;
+
+      for (const line of lines) {
+        const mw = line.match(weightRegex);
+        if (mw) {
+          const iso = `${mw[3]}-${mw[2]}-${mw[1]}`;
+          const period = mw[4].toLowerCase().startsWith('r') ? 'rano' : 'wieczór';
+          const weight = parseFloat(mw[5].replace(',', '.'));
+          if (!Number.isNaN(weight)) {
+            entries.push({ id: crypto.randomUUID(), date: iso, period, weight });
+            weightAdded++;
+          }
+          continue;
+        }
+        const mWater = line.match(waterRegex);
+        if (mWater) {
+          const iso = `${mWater[3]}-${mWater[2]}-${mWater[1]}`;
+          const liters = parseFloat(mWater[4].replace(',', '.'));
+          if (!Number.isNaN(liters)) {
+            waterByDate[iso] = liters;
+            waterAdded++;
+          }
+        }
+      }
+      document.getElementById('bulkStatus').textContent = `Zaimportowano: ${weightAdded} wag, ${waterAdded} wpisów wody.`;
+      renderAll();
+    });
+
+    document.querySelectorAll('th[data-sort]').forEach(th => {
+      th.addEventListener('click', () => {
+        const key = th.dataset.sort;
+        if (sortKey === key) sortAsc = !sortAsc;
+        else { sortKey = key; sortAsc = true; }
+        renderWeightTable();
+      });
+    });
+
+    document.getElementById('filterPeriod').addEventListener('change', () => {
+      renderWeightTable();
+      renderCharts();
+    });
+
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      document.body.classList.toggle('light');
+      localStorage.setItem(THEME_KEY, document.body.classList.contains('light') ? 'light' : 'dark');
+      renderCharts();
+    });
+
+    document.getElementById('resetDemoBtn').addEventListener('click', () => {
+      entries = SEED_ENTRIES.map(x => ({ ...x, id: crypto.randomUUID() }));
+      waterByDate = { ...SEED_WATER };
+      renderAll();
+    });
+
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      if (!confirm('Usunąć wszystkie pomiary wagi i wody?')) return;
+      entries = [];
+      waterByDate = {};
+      renderAll();
+    });
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const payload = { entries, waterByDate, waterGoal };
+      downloadFile('dziennik-wagi-i-wody.json', JSON.stringify(payload, null, 2), 'application/json');
+    });
+
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      const rows = ['typ,data,pora_lub_jednostka,wartosc'];
+      sortChronological(entries).forEach(e => rows.push(`waga,${e.date},${e.period},${e.weight}`));
+      Object.keys(waterByDate).sort().forEach(d => rows.push(`woda,${d},L,${waterByDate[d]}`));
+      downloadFile('dziennik-wagi-i-wody.csv', rows.join('\n'), 'text/csv;charset=utf-8');
+    });
+
+    document.getElementById('importJsonBtn').addEventListener('click', () => {
+      document.getElementById('importJsonInput').click();
+    });
+
+    document.getElementById('importJsonInput').addEventListener('change', async e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const data = JSON.parse(await file.text());
+        if (Array.isArray(data)) {
+          entries = data;
+        } else if (data && typeof data === 'object') {
+          if (Array.isArray(data.entries)) entries = data.entries;
+          if (data.waterByDate && typeof data.waterByDate === 'object') waterByDate = data.waterByDate;
+          if (Number.isFinite(Number(data.waterGoal)) && Number(data.waterGoal) > 0) waterGoal = Number(data.waterGoal);
+        }
+        document.getElementById('waterGoalInput').value = waterGoal;
+        renderAll();
+      } catch {
+        alert('Nieprawidłowy plik JSON.');
+      }
+      e.target.value = '';
+    });
+
+    if (localStorage.getItem(THEME_KEY) === 'light') {
+      document.body.classList.add('light');
+    }
+    const today = todayIso();
+    document.getElementById('dateInput').value = today;
+    document.getElementById('waterDateInput').value = today;
+    document.getElementById('waterGoalInput').value = waterGoal;
+    renderAll();
+  </script>
+</body>
+</html>
