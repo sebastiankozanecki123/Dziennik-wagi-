@@ -204,6 +204,110 @@
       font-weight: 700;
       margin-top: 2px;
     }
+    .kpi-split {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .kpi-split-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+    .kpi-split-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .cal-dow {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 4px 0;
+    }
+    .cal-day {
+      min-height: 76px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 8px;
+      background: var(--surface-2);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .cal-day:hover {
+      border-color: var(--accent);
+    }
+    .cal-day.empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+    }
+    .cal-day.has-workout {
+      border-color: var(--good);
+      background: rgba(74, 222, 128, 0.12);
+    }
+    body.light .cal-day.has-workout {
+      background: rgba(22, 163, 74, 0.12);
+    }
+    .cal-day.selected {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+    .cal-day.today .cal-num {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .cal-num {
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .cal-badges {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-top: 4px;
+    }
+    .cal-pill {
+      font-size: 0.7rem;
+      line-height: 1.25;
+      padding: 2px 5px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #082f49;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .cal-detail {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      font-size: 0.9rem;
+    }
     .sub-kpi-sub {
       color: var(--muted);
       font-size: 0.78rem;
@@ -232,6 +336,11 @@
     </header>
 
     <section class="grid" id="kpiGrid">
+      <div class="card kpi-card" role="button" tabindex="0" data-jump="forecastTdeeSection" data-focus="profileAgeInput">
+        <div class="kpi-label">Śr. zapotrzebowanie</div>
+        <div class="kpi-value" id="kpiTdee">—</div>
+        <div class="kpi-sub" id="kpiTdeeSub">190 cm · umiarkowana (×1,55)</div>
+      </div>
       <div class="card kpi-card" role="button" tabindex="0" data-jump="weightHistoryCard" data-period="rano" data-focus="weightInput">
         <div class="kpi-label">Średnia poranna</div>
         <div class="kpi-value" id="kpiMorning">—</div>
@@ -242,15 +351,15 @@
         <div class="kpi-value" id="kpiEvening">—</div>
         <div class="kpi-sub" id="kpiEveningSub">brak danych</div>
       </div>
-      <div class="card kpi-card" role="button" tabindex="0" data-jump="weightHistoryCard" data-period="all" data-focus="weightInput">
-        <div class="kpi-label">Ostatni spadek nocny</div>
-        <div class="kpi-value" id="kpiNight">—</div>
-        <div class="kpi-sub" id="kpiNightSub">wieczór → rano</div>
+      <div class="card kpi-card" role="button" tabindex="0" data-jump="forecastTdeeSection" data-focus="forecastDaysInput">
+        <div class="kpi-label">Prognoza wagi (14 dni)</div>
+        <div class="kpi-value" id="kpiForecast14">—</div>
+        <div class="kpi-sub" id="kpiForecastSub">trend: brak danych</div>
       </div>
-      <div class="card kpi-card" role="button" tabindex="0" data-jump="weightHistoryCard" data-period="all" data-focus="weightInput">
-        <div class="kpi-label">Ostatni przyrost dzienny</div>
-        <div class="kpi-value" id="kpiDay">—</div>
-        <div class="kpi-sub" id="kpiDaySub">rano → wieczór</div>
+      <div class="card kpi-card" role="button" tabindex="0" data-jump="garminSection">
+        <div class="kpi-label">Treningi (Garmin)</div>
+        <div class="kpi-value" id="kpiGarminCount">—</div>
+        <div class="kpi-sub" id="kpiGarminSub">brak synchronizacji</div>
       </div>
       <div class="card kpi-card" role="button" tabindex="0" data-jump="waterFormCard" data-focus="waterAmountInput">
         <div class="kpi-label">Woda (wybrany dzień)</div>
@@ -263,20 +372,20 @@
         <div class="kpi-value" id="kpiWaterAvg">—</div>
         <div class="kpi-sub" id="kpiWaterAvgSub">0 dni z wpisem</div>
       </div>
-      <div class="card kpi-card" role="button" tabindex="0" data-jump="garminSection">
-        <div class="kpi-label">Treningi (Garmin)</div>
-        <div class="kpi-value" id="kpiGarminCount">—</div>
-        <div class="kpi-sub" id="kpiGarminSub">brak synchronizacji</div>
-      </div>
-      <div class="card kpi-card" role="button" tabindex="0" data-jump="forecastTdeeSection" data-focus="forecastDaysInput">
-        <div class="kpi-label">Prognoza wagi (14 dni)</div>
-        <div class="kpi-value" id="kpiForecast14">—</div>
-        <div class="kpi-sub" id="kpiForecastSub">trend: brak danych</div>
-      </div>
-      <div class="card kpi-card" role="button" tabindex="0" data-jump="forecastTdeeSection" data-focus="profileAgeInput">
-        <div class="kpi-label">Śr. zapotrzebowanie</div>
-        <div class="kpi-value" id="kpiTdee">—</div>
-        <div class="kpi-sub" id="kpiTdeeSub">190 cm · umiarkowana (×1,55)</div>
+      <div class="card kpi-card" role="button" tabindex="0" data-jump="weightHistoryCard" data-period="all" data-focus="weightInput">
+        <div class="kpi-label">Spadek nocny / Przyrost dzienny</div>
+        <div class="kpi-split">
+          <div class="kpi-split-row">
+            <span class="kpi-split-label">Noc</span>
+            <span id="kpiNight">—</span>
+          </div>
+          <div class="kpi-split-row">
+            <span class="kpi-split-label">Dzień</span>
+            <span id="kpiDay">—</span>
+          </div>
+        </div>
+        <div class="kpi-sub" id="kpiNightSub">wieczór → rano</div>
+        <div class="kpi-sub" id="kpiDaySub">rano → wieczór</div>
       </div>
     </section>
 
@@ -527,6 +636,32 @@
         </div>
       </div>
 
+      <div class="card" id="garminCalendarCard" style="margin-bottom:18px;background:var(--bg);">
+        <div class="cal-header">
+          <div>
+            <h3 style="margin:0;font-size:1rem;">Kalendarz treningów (miesięczny)</h3>
+            <div class="subtitle" id="calMonthSummary">Dni z treningami w miesiącu: 0</div>
+          </div>
+          <div class="toolbar">
+            <button type="button" id="calPrevBtn">← Poprzedni</button>
+            <strong id="calMonthLabel" style="display:flex;align-items:center;padding:0 6px;">—</strong>
+            <button type="button" id="calNextBtn">Następny →</button>
+            <button type="button" id="calTodayBtn">Dziś</button>
+          </div>
+        </div>
+        <div class="cal-grid" id="calDowRow">
+          <div class="cal-dow">Pn</div>
+          <div class="cal-dow">Wt</div>
+          <div class="cal-dow">Śr</div>
+          <div class="cal-dow">Cz</div>
+          <div class="cal-dow">Pt</div>
+          <div class="cal-dow">Sb</div>
+          <div class="cal-dow">Nd</div>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-detail" id="calDetail">Kliknij dzień w kalendarzu, aby zobaczyć treningi z tego dnia.</div>
+      </div>
+
       <div class="table-wrap" style="margin-bottom:18px;">
         <table>
           <thead>
@@ -610,6 +745,9 @@
     let waterDefaultGoal = loadWaterDefaultGoal();
     let waterByDate = loadWater();
     let garminActivities = [];
+    let calYear = new Date().getFullYear();
+    let calMonth = new Date().getMonth(); // 0-11
+    let calSelectedDate = todayIso();
     let profileAge = loadAge();
     let profileSex = loadSex();
     let sortKey = 'date';
@@ -1003,6 +1141,86 @@
       if (types.includes(prevType)) typeSelect.value = prevType;
     }
 
+
+    function renderGarminCalendar() {
+      const selectedType = document.getElementById('garminTypeFilter')?.value || 'all';
+      const byDate = new Map();
+      for (const a of garminActivities) {
+        if (!a.date) continue;
+        if (selectedType !== 'all' && String(a.type || 'workout').toLowerCase() !== selectedType) continue;
+        if (!byDate.has(a.date)) byDate.set(a.date, []);
+        byDate.get(a.date).push(a);
+      }
+
+      const monthNames = [
+        'Styczeń', 'Luty', 'Marzec', 'Kwiecień', 'Maj', 'Czerwiec',
+        'Lipiec', 'Sierpień', 'Wrzesień', 'Październik', 'Listopad', 'Grudzień'
+      ];
+      document.getElementById('calMonthLabel').textContent = `${monthNames[calMonth]} ${calYear}`;
+
+      const firstDay = new Date(calYear, calMonth, 1);
+      const lastDay = new Date(calYear, calMonth + 1, 0);
+      const startOffset = (firstDay.getDay() + 6) % 7; // Monday = 0
+      const daysInMonth = lastDay.getDate();
+      const todayStr = todayIso();
+
+      let activeDaysCount = 0;
+      let monthWorkoutsCount = 0;
+      const cells = [];
+
+      for (let i = 0; i < startOffset; i++) {
+        cells.push('<div class="cal-day empty"></div>');
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const mm = String(calMonth + 1).padStart(2, '0');
+        const dd = String(day).padStart(2, '0');
+        const iso = `${calYear}-${mm}-${dd}`;
+        const list = byDate.get(iso) || [];
+        const hasWorkout = list.length > 0;
+        if (hasWorkout) {
+          activeDaysCount++;
+          monthWorkoutsCount += list.length;
+        }
+        const classes = ['cal-day'];
+        if (hasWorkout) classes.push('has-workout');
+        if (iso === calSelectedDate) classes.push('selected');
+        if (iso === todayStr) classes.push('today');
+
+        const pills = list.slice(0, 2).map(a => `<span class="cal-pill">${formatGarminType(a.type)}</span>`).join('');
+        const more = list.length > 2 ? `<span class="subtitle" style="font-size:0.7rem;">+${list.length - 2} więcej</span>` : '';
+
+        cells.push(`
+          <div class="${classes.join(' ')}" data-cal-date="${iso}">
+            <div class="cal-num">${day}</div>
+            <div class="cal-badges">${pills}${more}</div>
+          </div>
+        `);
+      }
+
+      document.getElementById('calGrid').innerHTML = cells.join('');
+      document.getElementById('calMonthSummary').textContent =
+        `Dni z treningami w miesiącu: ${activeDaysCount} · Łącznie treningów: ${monthWorkoutsCount}`;
+
+      const selectedList = byDate.get(calSelectedDate) || [];
+      const detailEl = document.getElementById('calDetail');
+      if (selectedList.length === 0) {
+        detailEl.innerHTML = `<strong>${formatDatePl(calSelectedDate)}:</strong> brak zarejestrowanych treningów.`;
+      } else {
+        const items = selectedList.map(a =>
+          `<li><strong>${a.name || 'Trening'}</strong> (${formatGarminType(a.type)}) — ${a.moving_time_min ?? 0} min${a.distance_km ? `, ${a.distance_km} km` : ''}${a.calories ? `, ${Math.round(a.calories)} kcal` : ''}</li>`
+        ).join('');
+        detailEl.innerHTML = `<strong>${formatDatePl(calSelectedDate)} (${selectedList.length}):</strong><ul style="margin:6px 0 0 18px;padding:0;">${items}</ul>`;
+      }
+
+      document.querySelectorAll('.cal-day[data-cal-date]').forEach(el => {
+        el.addEventListener('click', () => {
+          calSelectedDate = el.dataset.calDate;
+          renderGarminCalendar();
+        });
+      });
+    }
+
     function renderGarminSection() {
       const selectedYear = document.getElementById('garminYearFilter').value;
       const selectedType = document.getElementById('garminTypeFilter').value;
@@ -1016,6 +1234,8 @@
         if (selectedType === 'all') return true;
         return String(a.type || 'workout').toLowerCase() === selectedType;
       });
+
+      renderGarminCalendar();
 
       // KPI podsumowania wybranego roku/filtra
       const count = filtered.length;
@@ -1428,6 +1648,24 @@
     document.getElementById('garminYearFilter').addEventListener('change', renderGarminSection);
     document.getElementById('garminTypeFilter').addEventListener('change', renderGarminSection);
     document.getElementById('garminLimitFilter').addEventListener('change', renderGarminSection);
+    document.getElementById('calPrevBtn').addEventListener('click', () => {
+      calMonth--;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      renderGarminCalendar();
+    });
+    document.getElementById('calNextBtn').addEventListener('click', () => {
+      calMonth++;
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderGarminCalendar();
+    });
+    document.getElementById('calTodayBtn').addEventListener('click', () => {
+      const now = new Date();
+      calYear = now.getFullYear();
+      calMonth = now.getMonth();
+      calSelectedDate = todayIso();
+      renderGarminCalendar();
+    });
+
 
     document.getElementById('parseBulkBtn').addEventListener('click', () => {
       const lines = document.getElementById('bulkInput').value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
