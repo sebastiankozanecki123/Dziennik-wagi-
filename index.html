@@ -565,6 +565,7 @@
     const GARMIN_CFG_KEY = 'dziennik_garmin_sync_cfg_v1';
     const AGE_KEY = 'dziennik_wagi_age_v1';
     const SEX_KEY = 'dziennik_wagi_sex_v1';
+    const BIRTH_DATE = '1997-11-02';
     const HEIGHT_CM = 190;
     const ACTIVITY_FACTOR = 1.55;
 
@@ -640,9 +641,17 @@
       return Number.isFinite(val) && val > 0 ? val : 2.0;
     }
 
+    function calcAgeFromBirthDate(birthIso, refDate = new Date()) {
+      const [by, bm, bd] = birthIso.split('-').map(Number);
+      let age = refDate.getFullYear() - by;
+      const mDiff = (refDate.getMonth() + 1) - bm;
+      if (mDiff < 0 || (mDiff === 0 && refDate.getDate() < bd)) age--;
+      return age;
+    }
+
     function loadAge() {
-      const val = parseInt(localStorage.getItem(AGE_KEY), 10);
-      return Number.isFinite(val) && val >= 15 && val <= 100 ? val : 32;
+      const computed = calcAgeFromBirthDate(BIRTH_DATE);
+      return Number.isFinite(computed) && computed >= 15 && computed <= 100 ? computed : 29;
     }
 
     function loadSex() {
@@ -1550,7 +1559,25 @@
     document.getElementById('dateInput').value = today;
     document.getElementById('waterDateInput').value = today;
     document.getElementById('waterDefaultGoalInput').value = waterDefaultGoal;
+    document.getElementById('profileAgeInput').value = profileAge;
+    document.getElementById('profileSexInput').value = profileSex;
     syncWaterFormToDate(today);
+
+    document.getElementById('profileAgeInput').addEventListener('change', e => {
+      const val = parseInt(e.target.value, 10);
+      if (Number.isFinite(val) && val >= 15 && val <= 100) {
+        profileAge = val;
+        renderAll();
+      }
+    });
+    document.getElementById('profileSexInput').addEventListener('change', e => {
+      profileSex = e.target.value === 'female' ? 'female' : 'male';
+      renderAll();
+    });
+    document.getElementById('forecastDaysInput').addEventListener('change', () => {
+      renderForecastAndTdee();
+      renderCharts();
+    });
 
     function handleKpiJump(card) {
       const targetId = card.dataset.jump;
