@@ -322,17 +322,7 @@
         <h1>Dziennik Wagi, Nawodnienia i Treningów</h1>
         <div class="subtitle">Pomiary masy ciała, dzienne spożycie wody (L), cele na dzień oraz treningi z Garmin Connect</div>
       </div>
-      <div class="toolbar">
-        <button id="themeBtn" type="button">Motyw jasny/ciemny</button>
-        <button id="exportJsonBtn" type="button">Eksport JSON</button>
-        <button id="exportCsvBtn" type="button">Eksport CSV</button>
-        <label style="margin:0;">
-          <span style="display:none;">Import JSON</span>
-          <input id="importJsonInput" type="file" accept=".json" style="display:none;" />
-          <button id="importJsonBtn" type="button">Import JSON</button>
-        </label>
-        <button id="clearBtn" type="button" class="danger">Wyczyść wszystko</button>
-      </div>
+
     </header>
 
     <section class="grid" id="kpiGrid">
@@ -388,6 +378,33 @@
         <div class="kpi-sub" id="kpiDaySub">rano → wieczór</div>
       </div>
     </section>
+
+      <div class="card" id="garminCalendarCard" style="margin-bottom:18px;">
+        <div class="cal-header">
+          <div>
+            <h3 style="margin:0;font-size:1rem;">Kalendarz treningów (miesięczny)</h3>
+            <div class="subtitle" id="calMonthSummary">Dni z treningami w miesiącu: 0</div>
+          </div>
+          <div class="toolbar">
+            <button type="button" id="calPrevBtn">← Poprzedni</button>
+            <strong id="calMonthLabel" style="display:flex;align-items:center;padding:0 6px;">—</strong>
+            <button type="button" id="calNextBtn">Następny →</button>
+            <button type="button" id="calTodayBtn">Dziś</button>
+          </div>
+        </div>
+        <div class="cal-grid" id="calDowRow">
+          <div class="cal-dow">Pn</div>
+          <div class="cal-dow">Wt</div>
+          <div class="cal-dow">Śr</div>
+          <div class="cal-dow">Cz</div>
+          <div class="cal-dow">Pt</div>
+          <div class="cal-dow">Sb</div>
+          <div class="cal-dow">Nd</div>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-detail" id="calDetail">Kliknij dzień w kalendarzu, aby zobaczyć treningi z tego dnia.</div>
+      </div>
+
 
     <section class="two-col" id="weightWaterFormsSection">
       <div class="card" id="weightFormCard">
@@ -636,32 +653,6 @@
         </div>
       </div>
 
-      <div class="card" id="garminCalendarCard" style="margin-bottom:18px;background:var(--bg);">
-        <div class="cal-header">
-          <div>
-            <h3 style="margin:0;font-size:1rem;">Kalendarz treningów (miesięczny)</h3>
-            <div class="subtitle" id="calMonthSummary">Dni z treningami w miesiącu: 0</div>
-          </div>
-          <div class="toolbar">
-            <button type="button" id="calPrevBtn">← Poprzedni</button>
-            <strong id="calMonthLabel" style="display:flex;align-items:center;padding:0 6px;">—</strong>
-            <button type="button" id="calNextBtn">Następny →</button>
-            <button type="button" id="calTodayBtn">Dziś</button>
-          </div>
-        </div>
-        <div class="cal-grid" id="calDowRow">
-          <div class="cal-dow">Pn</div>
-          <div class="cal-dow">Wt</div>
-          <div class="cal-dow">Śr</div>
-          <div class="cal-dow">Cz</div>
-          <div class="cal-dow">Pt</div>
-          <div class="cal-dow">Sb</div>
-          <div class="cal-dow">Nd</div>
-        </div>
-        <div class="cal-grid" id="calGrid"></div>
-        <div class="cal-detail" id="calDetail">Kliknij dzień w kalendarzu, aby zobaczyć treningi z tego dnia.</div>
-      </div>
-
       <div class="table-wrap" style="margin-bottom:18px;">
         <table>
           <thead>
@@ -697,6 +688,19 @@
         </table>
       </div>
     </section>
+
+    <footer style="margin-top:24px;padding-top:16px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;">
+      <div class="toolbar">
+        <button id="themeBtn" type="button">Motyw jasny/ciemny</button>
+        <button id="exportJsonBtn" type="button">Eksport JSON</button>
+        <button id="exportCsvBtn" type="button">Eksport CSV</button>
+        <label style="margin:0;">
+          <span style="display:none;">Import JSON</span>
+          <input id="importJsonInput" type="file" accept=".json" style="display:none;" />
+          <button id="importJsonBtn" type="button">Import JSON</button>
+        </label>
+      </div>
+    </footer>
   </div>
 
   <script>
@@ -1721,14 +1725,6 @@
       document.body.classList.toggle('light');
       localStorage.setItem(THEME_KEY, document.body.classList.contains('light') ? 'light' : 'dark');
       renderCharts();
-    });
-
-    document.getElementById('clearBtn').addEventListener('click', () => {
-      if (!confirm('Usunąć wszystkie pomiary wagi i wody?')) return;
-      entries = [];
-      waterByDate = {};
-      syncWaterFormToDate(getSelectedWaterDate());
-      renderAll();
     });
 
     function downloadFile(filename, content, mime) {
