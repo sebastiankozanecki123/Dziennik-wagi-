@@ -492,6 +492,13 @@
           <select id="garminTypeFilter">
             <option value="all">Wszystkie dyscypliny</option>
           </select>
+          <select id="garminLimitFilter" title="Liczba wyświetlanych treningów">
+            <option value="10">10 treningów</option>
+            <option value="20" selected>20 treningów</option>
+            <option value="50">50 treningów</option>
+            <option value="100">100 treningów</option>
+            <option value="all">Wszystkie treningi</option>
+          </select>
           <span class="subtitle" id="garminSyncStatus">oczekiwanie na activities.json…</span>
           <button id="refreshGarminBtn" type="button" class="primary">Odśwież / Sync Garmin</button><button id="garminConfigBtn" type="button">Konfiguracja sync</button>
         </div>
@@ -1064,9 +1071,14 @@
       }
 
       // Lista ostatnich treningów
+      const limitVal = document.getElementById('garminLimitFilter')?.value || 'all';
+      const visibleList = limitVal === 'all' ? filtered : filtered.slice(0, Math.max(1, parseInt(limitVal, 10)));
       const tbody = document.getElementById('garminTableBody');
-      document.getElementById('garminListCount').textContent = `Wyświetlono: ${filtered.length}`;
-      tbody.innerHTML = filtered.map(a => `
+      document.getElementById('garminListCount').textContent =
+        visibleList.length < filtered.length
+          ? `Wyświetlono: ${visibleList.length} z ${filtered.length}`
+          : `Wyświetlono: ${filtered.length}`;
+      tbody.innerHTML = visibleList.map(a => `
         <tr>
           <td>${formatDatePl(a.date)}</td>
           <td><strong>${a.name || 'Trening'}</strong></td>
@@ -1415,6 +1427,7 @@
     document.getElementById('garminConfigBtn').addEventListener('click', openGarminConfigPrompt);
     document.getElementById('garminYearFilter').addEventListener('change', renderGarminSection);
     document.getElementById('garminTypeFilter').addEventListener('change', renderGarminSection);
+    document.getElementById('garminLimitFilter').addEventListener('change', renderGarminSection);
 
     document.getElementById('parseBulkBtn').addEventListener('click', () => {
       const lines = document.getElementById('bulkInput').value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
