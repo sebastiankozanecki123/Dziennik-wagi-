@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T10:48:22.677216Z",
+  "updated_at": "2026-12-23T11:12:20.190603Z",
   "activities": [
     {
       "id": 25476978363,
@@ -450,6 +450,2031 @@
       "moving_time_min": 98.4,
       "distance_km": 3.22,
       "calories": 447.0
+    },
+    {
+      "id": 24247254525,
+      "date": "2026-09-05",
+      "name": "Budva Chodzenie",
+      "type": "walking",
+      "moving_time_min": 34.6,
+      "distance_km": 2.27,
+      "calories": 207.0
+    },
+    {
+      "id": 24242407561,
+      "date": "2026-09-05",
+      "name": "Budva Bieganie",
+      "type": "running",
+      "moving_time_min": 27.0,
+      "distance_km": 4.01,
+      "calories": 370.0
+    },
+    {
+      "id": 24239642894,
+      "date": "2026-09-04",
+      "name": "Budva Chodzenie",
+      "type": "walking",
+      "moving_time_min": 81.8,
+      "distance_km": 4.08,
+      "calories": 352.0
+    },
+    {
+      "id": 24237313598,
+      "date": "2026-09-04",
+      "name": "Bar Chodzenie",
+      "type": "walking",
+      "moving_time_min": 118.1,
+      "distance_km": 3.14,
+      "calories": 472.0
+    },
+    {
+      "id": 24227109087,
+      "date": "2026-09-03",
+      "name": "Budva Chodzenie",
+      "type": "walking",
+      "moving_time_min": 100.3,
+      "distance_km": 4.87,
+      "calories": 463.0
+    },
+    {
+      "id": 24224131264,
+      "date": "2026-09-03",
+      "name": "Cetinje Chodzenie",
+      "type": "walking",
+      "moving_time_min": 107.1,
+      "distance_km": 5.14,
+      "calories": 511.0
+    },
+    {
+      "id": 24214600929,
+      "date": "2026-09-02",
+      "name": "Kotor Chodzenie",
+      "type": "walking",
+      "moving_time_min": 88.6,
+      "distance_km": 3.59,
+      "calories": 445.0
+    },
+    {
+      "id": 24210581785,
+      "date": "2026-09-02",
+      "name": "Kotor Chodzenie",
+      "type": "walking",
+      "moving_time_min": 170.4,
+      "distance_km": 6.57,
+      "calories": 700.0
+    },
+    {
+      "id": 24202023723,
+      "date": "2026-09-01",
+      "name": "Budva Chodzenie",
+      "type": "walking",
+      "moving_time_min": 184.4,
+      "distance_km": 7.19,
+      "calories": 796.0
+    },
+    {
+      "id": 24197272760,
+      "date": "2026-09-01",
+      "name": "Budva Pływanie open water",
+      "type": "open_water_swimming",
+      "moving_time_min": 10.6,
+      "distance_km": 0.2,
+      "calories": 97.0
+    },
+    {
+      "id": 24197272437,
+      "date": "2026-09-01",
+      "name": "Budva Chodzenie",
+      "type": "walking",
+      "moving_time_min": 35.4,
+      "distance_km": 2.37,
+      "calories": 214.0
+    },
+    {
+      "id": 24188161289,
+      "date": "2026-08-31",
+      "name": "Budva Chodzenie",
+      "type": "walking",
+      "moving_time_min": 62.6,
+      "distance_km": 2.37,
+      "calories": 298.0
+    },
+    {
+      "id": 24186307489,
+      "date": "2026-08-31",
+      "name": "Budva Pływanie open water",
+      "type": "open_water_swimming",
+      "moving_time_min": 12.4,
+      "distance_km": 0.2,
+      "calories": 107.0
+    },
+    {
+      "id": 24180916317,
+      "date": "2026-08-31",
+      "name": "Budva Chodzenie",
+      "type": "walking",
+      "moving_time_min": 16.9,
+      "distance_km": 1.16,
+      "calories": 101.0
+    },
+    {
+      "id": 24174738824,
+      "date": "2026-08-30",
+      "name": "Pływanie open water",
+      "type": "open_water_swimming",
+      "moving_time_min": 5.5,
+      "distance_km": 0.1,
+      "calories": 36.0
+    },
+    {
+      "id": 24165332541,
+      "date": "2026-08-29",
+      "name": "Budva Chodzenie",
+      "type": "walking",
+      "moving_time_min": 46.7,
+      "distance_km": 3.24,
+      "calories": 260.0
+    },
+    {
+      "id": 24165332377,
+      "date": "2026-08-29",
+      "name": "Budva Chodzenie",
+      "type": "walking",
+      "moving_time_min": 81.8,
+      "distance_km": 3.33,
+      "calories": 375.0
+    },
+    {
+      "id": 24161921790,
+      "date": "2026-08-29",
+      "name": "Pływanie open water",
+      "type": "open_water_swimming",
+      "moving_time_min": 12.6,
+      "distance_km": 0.22,
+      "calories": 105.0
+    },
+    {
+      "id": 24155063564,
+      "date": "2026-08-29",
+      "name": "Budva Chodzenie",
+      "type": "walking",
+      "moving_time_min": 116.0,
+      "distance_km": 6.25,
+      "calories": 565.0
+    },
+    {
+      "id": 24149109495,
+      "date": "2026-08-28",
+      "name": "Budva Pływanie open water",
+      "type": "open_water_swimming",
+      "moving_time_min": 15.8,
+      "distance_km": 0.25,
+      "calories": 111.0
+    },
+    {
+      "id": 24140768466,
+      "date": "2026-08-27",
+      "name": "Budva Chodzenie",
+      "type": "walking",
+      "moving_time_min": 120.7,
+      "distance_km": 3.26,
+      "calories": 443.0
+    },
+    {
+      "id": 24140768023,
+      "date": "2026-08-27",
+      "name": "Budva Chodzenie",
+      "type": "walking",
+      "moving_time_min": 47.4,
+      "distance_km": 1.62,
+      "calories": 189.0
+    },
+    {
+      "id": 24127076223,
+      "date": "2026-08-26",
+      "name": "Poznań Chodzenie",
+      "type": "walking",
+      "moving_time_min": 83.4,
+      "distance_km": 2.99,
+      "calories": 330.0
+    },
+    {
+      "id": 24115525218,
+      "date": "2026-08-25",
+      "name": "Poznań Bieganie",
+      "type": "running",
+      "moving_time_min": 34.2,
+      "distance_km": 5.17,
+      "calories": 454.0
+    },
+    {
+      "id": 24100081468,
+      "date": "2026-08-24",
+      "name": "Padel",
+      "type": "paddelball",
+      "moving_time_min": 60.2,
+      "distance_km": 0.22,
+      "calories": 354.0
+    },
+    {
+      "id": 24098263634,
+      "date": "2026-08-24",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 14.7,
+      "distance_km": 2.8,
+      "calories": 71.0
+    },
+    {
+      "id": 24094912176,
+      "date": "2026-08-24",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 21.4,
+      "distance_km": 4.88,
+      "calories": 164.0
+    },
+    {
+      "id": 24092438312,
+      "date": "2026-08-24",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 10.2,
+      "distance_km": 2.82,
+      "calories": 101.0
+    },
+    {
+      "id": 24089257593,
+      "date": "2026-08-23",
+      "name": "Poznań Chodzenie",
+      "type": "walking",
+      "moving_time_min": 51.1,
+      "distance_km": 4.0,
+      "calories": 318.0
+    },
+    {
+      "id": 24075139485,
+      "date": "2026-08-22",
+      "name": "Poznań Chodzenie",
+      "type": "walking",
+      "moving_time_min": 59.4,
+      "distance_km": 2.22,
+      "calories": 229.0
+    },
+    {
+      "id": 24061452321,
+      "date": "2026-08-21",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 13.9,
+      "distance_km": 2.77,
+      "calories": 80.0
+    },
+    {
+      "id": 24059571268,
+      "date": "2026-08-21",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 27.2,
+      "distance_km": 4.92,
+      "calories": 143.0
+    },
+    {
+      "id": 24056642824,
+      "date": "2026-08-21",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 9.2,
+      "distance_km": 2.8,
+      "calories": 101.0
+    },
+    {
+      "id": 24053623386,
+      "date": "2026-08-20",
+      "name": "Kleszczewo Piłka nożna",
+      "type": "soccer",
+      "moving_time_min": 90.1,
+      "distance_km": 5.92,
+      "calories": 770.0
+    },
+    {
+      "id": 24049289399,
+      "date": "2026-08-20",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 11.5,
+      "distance_km": 2.76,
+      "calories": 80.0
+    },
+    {
+      "id": 24044285885,
+      "date": "2026-08-20",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 10.3,
+      "distance_km": 2.72,
+      "calories": 113.0
+    },
+    {
+      "id": 24037136451,
+      "date": "2026-08-19",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 14.3,
+      "distance_km": 2.67,
+      "calories": 95.0
+    },
+    {
+      "id": 24031312085,
+      "date": "2026-08-19",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 11.6,
+      "distance_km": 2.83,
+      "calories": 114.0
+    },
+    {
+      "id": 24027544874,
+      "date": "2026-08-18",
+      "name": "Padel",
+      "type": "paddelball",
+      "moving_time_min": 50.4,
+      "distance_km": 0.16,
+      "calories": 311.0
+    },
+    {
+      "id": 24010152769,
+      "date": "2026-08-17",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 30.7,
+      "distance_km": 2.99,
+      "calories": 87.0
+    },
+    {
+      "id": 24005534450,
+      "date": "2026-08-17",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 11.0,
+      "distance_km": 2.81,
+      "calories": 92.0
+    },
+    {
+      "id": 24002748387,
+      "date": "2026-08-16",
+      "name": "Poznań Chodzenie",
+      "type": "walking",
+      "moving_time_min": 45.2,
+      "distance_km": 2.83,
+      "calories": 249.0
+    },
+    {
+      "id": 24002747756,
+      "date": "2026-08-15",
+      "name": "Poznań Chodzenie",
+      "type": "walking",
+      "moving_time_min": 215.6,
+      "distance_km": 6.77,
+      "calories": 966.0
+    },
+    {
+      "id": 23985896513,
+      "date": "2026-08-15",
+      "name": "Poznań Chodzenie",
+      "type": "walking",
+      "moving_time_min": 30.0,
+      "distance_km": 2.23,
+      "calories": 187.0
+    },
+    {
+      "id": 23974862233,
+      "date": "2026-08-14",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 12.0,
+      "distance_km": 2.64,
+      "calories": 85.0
+    },
+    {
+      "id": 23969805823,
+      "date": "2026-08-14",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 10.7,
+      "distance_km": 2.82,
+      "calories": 116.0
+    },
+    {
+      "id": 23966198790,
+      "date": "2026-08-13",
+      "name": "Kleszczewo Piłka nożna",
+      "type": "soccer",
+      "moving_time_min": 87.1,
+      "distance_km": 6.35,
+      "calories": 772.0
+    },
+    {
+      "id": 23962563018,
+      "date": "2026-08-13",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 12.0,
+      "distance_km": 2.67,
+      "calories": 90.0
+    },
+    {
+      "id": 23957426872,
+      "date": "2026-08-13",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 11.6,
+      "distance_km": 2.86,
+      "calories": 112.0
+    },
+    {
+      "id": 23953899435,
+      "date": "2026-08-12",
+      "name": "Poznań Chodzenie",
+      "type": "walking",
+      "moving_time_min": 92.5,
+      "distance_km": 5.93,
+      "calories": 509.0
+    },
+    {
+      "id": 23949728195,
+      "date": "2026-08-12",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 14.4,
+      "distance_km": 2.66,
+      "calories": 100.0
+    },
+    {
+      "id": 23944601336,
+      "date": "2026-08-12",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 10.3,
+      "distance_km": 2.85,
+      "calories": 118.0
+    },
+    {
+      "id": 23939932164,
+      "date": "2026-08-11",
+      "name": "Poznań Bieganie",
+      "type": "running",
+      "moving_time_min": 35.5,
+      "distance_km": 5.15,
+      "calories": 467.0
+    },
+    {
+      "id": 23936775241,
+      "date": "2026-08-11",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 11.9,
+      "distance_km": 2.47,
+      "calories": 101.0
+    },
+    {
+      "id": 23931000680,
+      "date": "2026-08-11",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 11.1,
+      "distance_km": 2.83,
+      "calories": 120.0
+    },
+    {
+      "id": 23923136253,
+      "date": "2026-08-10",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 16.1,
+      "distance_km": 2.82,
+      "calories": 90.0
+    },
+    {
+      "id": 23918352280,
+      "date": "2026-08-10",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 9.9,
+      "distance_km": 2.77,
+      "calories": 111.0
+    },
+    {
+      "id": 23910873322,
+      "date": "2026-08-09",
+      "name": "Mosina Kajakarstwo",
+      "type": "kayaking_v2",
+      "moving_time_min": 214.7,
+      "distance_km": 12.14,
+      "calories": 830.0
+    },
+    {
+      "id": 23904121016,
+      "date": "2026-08-08",
+      "name": "Poznań Chodzenie",
+      "type": "walking",
+      "moving_time_min": 38.6,
+      "distance_km": 3.34,
+      "calories": 252.0
+    },
+    {
+      "id": 23886705748,
+      "date": "2026-08-07",
+      "name": "Poznań Chodzenie",
+      "type": "walking",
+      "moving_time_min": 59.1,
+      "distance_km": 5.0,
+      "calories": 398.0
+    },
+    {
+      "id": 23879094560,
+      "date": "2026-08-06",
+      "name": "Kleszczewo Piłka nożna",
+      "type": "soccer",
+      "moving_time_min": 76.8,
+      "distance_km": 5.5,
+      "calories": 708.0
+    },
+    {
+      "id": 23874871468,
+      "date": "2026-08-06",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 13.3,
+      "distance_km": 2.77,
+      "calories": 93.0
+    },
+    {
+      "id": 23870367751,
+      "date": "2026-08-06",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 9.5,
+      "distance_km": 2.84,
+      "calories": 114.0
+    },
+    {
+      "id": 23862417239,
+      "date": "2026-08-05",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 25.0,
+      "distance_km": 5.3,
+      "calories": 175.0
+    },
+    {
+      "id": 23857570259,
+      "date": "2026-08-05",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 8.3,
+      "distance_km": 2.68,
+      "calories": 100.0
+    },
+    {
+      "id": 23851599358,
+      "date": "2026-08-04",
+      "name": "Poznań Bieganie",
+      "type": "running",
+      "moving_time_min": 16.7,
+      "distance_km": 2.22,
+      "calories": 211.0
+    },
+    {
+      "id": 23849525222,
+      "date": "2026-08-04",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 11.4,
+      "distance_km": 2.49,
+      "calories": 109.0
+    },
+    {
+      "id": 23844182105,
+      "date": "2026-08-04",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 9.5,
+      "distance_km": 2.83,
+      "calories": 109.0
+    },
+    {
+      "id": 23836427378,
+      "date": "2026-08-03",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 12.9,
+      "distance_km": 2.73,
+      "calories": 91.0
+    },
+    {
+      "id": 23831444764,
+      "date": "2026-08-03",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 10.8,
+      "distance_km": 2.82,
+      "calories": 79.0
+    },
+    {
+      "id": 23825304935,
+      "date": "2026-08-02",
+      "name": "Poznań Chodzenie",
+      "type": "walking",
+      "moving_time_min": 111.2,
+      "distance_km": 4.5,
+      "calories": 597.0
+    },
+    {
+      "id": 23816041618,
+      "date": "2026-08-01",
+      "name": "Poznań Chodzenie",
+      "type": "walking",
+      "moving_time_min": 66.6,
+      "distance_km": 5.0,
+      "calories": 388.0
+    },
+    {
+      "id": 23803219883,
+      "date": "2026-07-31",
+      "name": "Poznań Pływanie open water",
+      "type": "open_water_swimming",
+      "moving_time_min": 7.5,
+      "distance_km": 0.15,
+      "calories": 61.0
+    },
+    {
+      "id": 23792868854,
+      "date": "2026-07-30",
+      "name": "Poznań Chodzenie",
+      "type": "walking",
+      "moving_time_min": 73.4,
+      "distance_km": 5.05,
+      "calories": 421.0
+    },
+    {
+      "id": 23790412763,
+      "date": "2026-07-30",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 14.2,
+      "distance_km": 2.83,
+      "calories": 116.0
+    },
+    {
+      "id": 23783978289,
+      "date": "2026-07-30",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 9.9,
+      "distance_km": 2.8,
+      "calories": 101.0
+    },
+    {
+      "id": 23780010712,
+      "date": "2026-07-29",
+      "name": "Poznań Chodzenie",
+      "type": "walking",
+      "moving_time_min": 66.8,
+      "distance_km": 5.0,
+      "calories": 416.0
+    },
+    {
+      "id": 23763681939,
+      "date": "2026-07-28",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 15.5,
+      "distance_km": 2.79,
+      "calories": 97.0
+    },
+    {
+      "id": 23758194510,
+      "date": "2026-07-28",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 11.1,
+      "distance_km": 2.78,
+      "calories": 112.0
+    },
+    {
+      "id": 23751627282,
+      "date": "2026-07-27",
+      "name": "Poznań Chodzenie",
+      "type": "walking",
+      "moving_time_min": 33.6,
+      "distance_km": 2.76,
+      "calories": 208.0
+    },
+    {
+      "id": 23743426116,
+      "date": "2026-07-26",
+      "name": "Poznań Chodzenie",
+      "type": "walking",
+      "moving_time_min": 43.4,
+      "distance_km": 2.54,
+      "calories": 267.0
+    },
+    {
+      "id": 23740764480,
+      "date": "2026-07-26",
+      "name": "Poznań Chodzenie",
+      "type": "walking",
+      "moving_time_min": 19.8,
+      "distance_km": 1.46,
+      "calories": 137.0
+    },
+    {
+      "id": 23737634019,
+      "date": "2026-07-26",
+      "name": "Bydgoszcz Chodzenie",
+      "type": "walking",
+      "moving_time_min": 98.2,
+      "distance_km": 4.61,
+      "calories": 402.0
+    },
+    {
+      "id": 23719250538,
+      "date": "2026-07-24",
+      "name": "Poznań Chodzenie",
+      "type": "walking",
+      "moving_time_min": 52.1,
+      "distance_km": 2.86,
+      "calories": 260.0
+    },
+    {
+      "id": 23703646588,
+      "date": "2026-07-23",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 15.3,
+      "distance_km": 2.7,
+      "calories": 63.0
+    },
+    {
+      "id": 23698628733,
+      "date": "2026-07-23",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 11.5,
+      "distance_km": 2.82,
+      "calories": 102.0
+    },
+    {
+      "id": 23685896455,
+      "date": "2026-07-22",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 12.2,
+      "distance_km": 2.79,
+      "calories": 87.0
+    },
+    {
+      "id": 23658058556,
+      "date": "2026-07-19",
+      "name": "Poznań Chodzenie",
+      "type": "walking",
+      "moving_time_min": 148.5,
+      "distance_km": 4.3,
+      "calories": 557.0
+    },
+    {
+      "id": 23623244534,
+      "date": "2026-07-16",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 15.5,
+      "distance_km": 2.22,
+      "calories": 91.0
+    },
+    {
+      "id": 23574617016,
+      "date": "2026-07-12",
+      "name": "Poznań Chodzenie",
+      "type": "walking",
+      "moving_time_min": 74.6,
+      "distance_km": 5.1,
+      "calories": 397.0
+    },
+    {
+      "id": 23539227564,
+      "date": "2026-07-09",
+      "name": "Poznań Chodzenie",
+      "type": "walking",
+      "moving_time_min": 65.6,
+      "distance_km": 3.0,
+      "calories": 336.0
+    },
+    {
+      "id": 23457548154,
+      "date": "2026-07-02",
+      "name": "Kleszczewo Piłka nożna",
+      "type": "soccer",
+      "moving_time_min": 81.7,
+      "distance_km": 6.11,
+      "calories": 932.0
+    },
+    {
+      "id": 23445421879,
+      "date": "2026-07-01",
+      "name": "Pływanie na basenie",
+      "type": "lap_swimming",
+      "moving_time_min": 14.2,
+      "distance_km": 0.6,
+      "calories": 183.0
+    },
+    {
+      "id": 23398362480,
+      "date": "2026-06-27",
+      "name": "Ustronie Morskie Pływanie open water",
+      "type": "open_water_swimming",
+      "moving_time_min": 15.8,
+      "distance_km": 0.26,
+      "calories": 108.0
+    },
+    {
+      "id": 23398361902,
+      "date": "2026-06-27",
+      "name": "Ustronie Morskie Pływanie open water",
+      "type": "open_water_swimming",
+      "moving_time_min": 9.5,
+      "distance_km": 0.16,
+      "calories": 56.0
+    },
+    {
+      "id": 23343566742,
+      "date": "2026-06-22",
+      "name": "Pływanie na basenie",
+      "type": "lap_swimming",
+      "moving_time_min": 30.0,
+      "distance_km": 1.5,
+      "calories": 273.0
+    },
+    {
+      "id": 23321415867,
+      "date": "2026-06-20",
+      "name": "Poznań Chodzenie",
+      "type": "walking",
+      "moving_time_min": 182.1,
+      "distance_km": 4.5,
+      "calories": 543.0
+    },
+    {
+      "id": 23298485335,
+      "date": "2026-06-18",
+      "name": "Kleszczewo Piłka nożna",
+      "type": "soccer",
+      "moving_time_min": 80.8,
+      "distance_km": 5.84,
+      "calories": 806.0
+    },
+    {
+      "id": 23286585345,
+      "date": "2026-06-17",
+      "name": "Pływanie na basenie",
+      "type": "lap_swimming",
+      "moving_time_min": 36.0,
+      "distance_km": 1.6,
+      "calories": 321.0
+    },
+    {
+      "id": 23282651334,
+      "date": "2026-06-17",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 21.4,
+      "distance_km": 4.36,
+      "calories": 113.0
+    },
+    {
+      "id": 23250506773,
+      "date": "2026-06-14",
+      "name": "Pływanie na basenie",
+      "type": "lap_swimming",
+      "moving_time_min": 28.6,
+      "distance_km": 0.85,
+      "calories": 189.0
+    },
+    {
+      "id": 23230495156,
+      "date": "2026-06-13",
+      "name": "Poznań Bieganie",
+      "type": "running",
+      "moving_time_min": 10.6,
+      "distance_km": 1.64,
+      "calories": 163.0
+    },
+    {
+      "id": 23230494485,
+      "date": "2026-06-13",
+      "name": "Poznań Bieganie",
+      "type": "running",
+      "moving_time_min": 29.7,
+      "distance_km": 5.02,
+      "calories": 461.0
+    },
+    {
+      "id": 23230493120,
+      "date": "2026-06-13",
+      "name": "Poznań Bieganie",
+      "type": "running",
+      "moving_time_min": 8.4,
+      "distance_km": 1.26,
+      "calories": 120.0
+    },
+    {
+      "id": 23226508057,
+      "date": "2026-06-12",
+      "name": "Pływanie na basenie",
+      "type": "lap_swimming",
+      "moving_time_min": 32.3,
+      "distance_km": 1.05,
+      "calories": 305.0
+    },
+    {
+      "id": 23215594443,
+      "date": "2026-06-11",
+      "name": "Kleszczewo Piłka nożna",
+      "type": "soccer",
+      "moving_time_min": 78.4,
+      "distance_km": 5.76,
+      "calories": 500.0
+    },
+    {
+      "id": 23203910203,
+      "date": "2026-06-10",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 21.7,
+      "distance_km": 4.22,
+      "calories": 122.0
+    },
+    {
+      "id": 23180025527,
+      "date": "2026-06-08",
+      "name": "Pływanie na basenie",
+      "type": "lap_swimming",
+      "moving_time_min": 20.5,
+      "distance_km": 0.57,
+      "calories": 165.0
+    },
+    {
+      "id": 23129530389,
+      "date": "2026-06-04",
+      "name": "Pływanie open water",
+      "type": "open_water_swimming",
+      "moving_time_min": 10.3,
+      "distance_km": 0.22,
+      "calories": 102.0
+    },
+    {
+      "id": 23120797176,
+      "date": "2026-06-03",
+      "name": "Padel",
+      "type": "paddelball",
+      "moving_time_min": 88.4,
+      "distance_km": 0.42,
+      "calories": 682.0
+    },
+    {
+      "id": 23115428243,
+      "date": "2026-06-03",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 37.5,
+      "distance_km": 6.87,
+      "calories": 221.0
+    },
+    {
+      "id": 23058395776,
+      "date": "2026-05-29",
+      "name": "Poznań Chodzenie",
+      "type": "walking",
+      "moving_time_min": 110.2,
+      "distance_km": 6.38,
+      "calories": 565.0
+    },
+    {
+      "id": 23047996598,
+      "date": "2026-05-28",
+      "name": "Kleszczewo Piłka nożna",
+      "type": "soccer",
+      "moving_time_min": 82.9,
+      "distance_km": 5.66,
+      "calories": 897.0
+    },
+    {
+      "id": 22924313413,
+      "date": "2026-05-18",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 125.9,
+      "distance_km": 15.64,
+      "calories": 592.0
+    },
+    {
+      "id": 22890288448,
+      "date": "2026-05-15",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 65.3,
+      "distance_km": 7.54,
+      "calories": 255.0
+    },
+    {
+      "id": 22844661326,
+      "date": "2026-05-11",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 113.2,
+      "distance_km": 18.18,
+      "calories": 546.0
+    },
+    {
+      "id": 22772869382,
+      "date": "2026-05-05",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 16.2,
+      "distance_km": 2.74,
+      "calories": 82.0
+    },
+    {
+      "id": 22768508234,
+      "date": "2026-05-05",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 11.0,
+      "distance_km": 2.82,
+      "calories": 83.0
+    },
+    {
+      "id": 22759922152,
+      "date": "2026-05-04",
+      "name": "Lisbon Chodzenie",
+      "type": "walking",
+      "moving_time_min": 171.3,
+      "distance_km": 7.7,
+      "calories": 708.0
+    },
+    {
+      "id": 22753302762,
+      "date": "2026-05-03",
+      "name": "Lisbon Chodzenie",
+      "type": "walking",
+      "moving_time_min": 383.5,
+      "distance_km": 10.71,
+      "calories": 1343.0
+    },
+    {
+      "id": 22741368890,
+      "date": "2026-05-02",
+      "name": "Sesimbra Chodzenie",
+      "type": "walking",
+      "moving_time_min": 400.2,
+      "distance_km": 17.24,
+      "calories": 1812.0
+    },
+    {
+      "id": 22725857838,
+      "date": "2026-05-01",
+      "name": "Cascais Bieganie",
+      "type": "running",
+      "moving_time_min": 35.0,
+      "distance_km": 5.01,
+      "calories": 480.0
+    },
+    {
+      "id": 22724543236,
+      "date": "2026-05-01",
+      "name": "Lisbon Chodzenie",
+      "type": "walking",
+      "moving_time_min": 49.9,
+      "distance_km": 3.61,
+      "calories": 250.0
+    },
+    {
+      "id": 22718225618,
+      "date": "2026-04-30",
+      "name": "Lisbon Chodzenie",
+      "type": "walking",
+      "moving_time_min": 156.6,
+      "distance_km": 10.9,
+      "calories": 836.0
+    },
+    {
+      "id": 22714221700,
+      "date": "2026-04-30",
+      "name": "Lisbon Chodzenie",
+      "type": "walking",
+      "moving_time_min": 307.6,
+      "distance_km": 14.62,
+      "calories": 1251.0
+    },
+    {
+      "id": 22706703476,
+      "date": "2026-04-29",
+      "name": "Lisbon Chodzenie",
+      "type": "walking",
+      "moving_time_min": 80.1,
+      "distance_km": 5.29,
+      "calories": 418.0
+    },
+    {
+      "id": 22704094861,
+      "date": "2026-04-29",
+      "name": "Ourém Chodzenie",
+      "type": "walking",
+      "moving_time_min": 163.0,
+      "distance_km": 4.71,
+      "calories": 464.0
+    },
+    {
+      "id": 22695122891,
+      "date": "2026-04-28",
+      "name": "Lisbon Chodzenie",
+      "type": "walking",
+      "moving_time_min": 122.1,
+      "distance_km": 7.78,
+      "calories": 593.0
+    },
+    {
+      "id": 22691140805,
+      "date": "2026-04-28",
+      "name": "Lisbon Chodzenie",
+      "type": "walking",
+      "moving_time_min": 293.1,
+      "distance_km": 12.43,
+      "calories": 1159.0
+    },
+    {
+      "id": 22673022451,
+      "date": "2026-04-27",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 10.5,
+      "distance_km": 2.81,
+      "calories": 98.0
+    },
+    {
+      "id": 22668895696,
+      "date": "2026-04-26",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 80.2,
+      "distance_km": 10.52,
+      "calories": 501.0
+    },
+    {
+      "id": 22651882725,
+      "date": "2026-04-25",
+      "name": "Poznań Bieganie",
+      "type": "running",
+      "moving_time_min": 31.1,
+      "distance_km": 5.0,
+      "calories": 462.0
+    },
+    {
+      "id": 22642123311,
+      "date": "2026-04-24",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 29.0,
+      "distance_km": 3.76,
+      "calories": 186.0
+    },
+    {
+      "id": 22617962860,
+      "date": "2026-04-22",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 13.5,
+      "distance_km": 2.83,
+      "calories": 104.0
+    },
+    {
+      "id": 22614434771,
+      "date": "2026-04-22",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 13.3,
+      "distance_km": 2.89,
+      "calories": 149.0
+    },
+    {
+      "id": 22590452028,
+      "date": "2026-04-20",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 12.5,
+      "distance_km": 2.82,
+      "calories": 116.0
+    },
+    {
+      "id": 22569362603,
+      "date": "2026-04-18",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 30.5,
+      "distance_km": 6.0,
+      "calories": 215.0
+    },
+    {
+      "id": 22551310909,
+      "date": "2026-04-16",
+      "name": "Kleszczewo Piłka nożna",
+      "type": "soccer",
+      "moving_time_min": 77.7,
+      "distance_km": 5.45,
+      "calories": 619.0
+    },
+    {
+      "id": 22548353750,
+      "date": "2026-04-16",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 21.8,
+      "distance_km": 2.99,
+      "calories": 104.0
+    },
+    {
+      "id": 22544078619,
+      "date": "2026-04-16",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 77.4,
+      "distance_km": 9.01,
+      "calories": 449.0
+    },
+    {
+      "id": 22544077207,
+      "date": "2026-04-16",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 11.5,
+      "distance_km": 2.89,
+      "calories": 110.0
+    },
+    {
+      "id": 22535000282,
+      "date": "2026-04-15",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 18.3,
+      "distance_km": 3.47,
+      "calories": 100.0
+    },
+    {
+      "id": 22530697912,
+      "date": "2026-04-15",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 11.0,
+      "distance_km": 2.73,
+      "calories": 105.0
+    },
+    {
+      "id": 22510735365,
+      "date": "2026-04-13",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 14.4,
+      "distance_km": 2.74,
+      "calories": 88.0
+    },
+    {
+      "id": 22506848047,
+      "date": "2026-04-13",
+      "name": "Poznań Kolarstwo",
+      "type": "cycling",
+      "moving_time_min": 11.6,
+      "distance_km": 2.8,
+      "calories": 92.0
+    },
+    {
+      "id": 22488569270,
+      "date": "2026-04-11",
+      "name": "Poznań Bieganie",
+      "type": "running",
+      "moving_time_min": 68.4,
+      "distance_km": 10.0,
+      "calories": 941.0
+    },
+    {
+      "id": 22469956265,
+      "date": "2026-04-09",
+      "name": "Kleszczewo Piłka nożna",
+      "type": "soccer",
+      "moving_time_min": 82.8,
+      "distance_km": 6.07,
+      "calories": 455.0
+    },
+    {
+      "id": 22407674088,
+      "date": "2026-04-04",
+      "name": "Poznań Bieganie",
+      "type": "running",
+      "moving_time_min": 64.2,
+      "distance_km": 10.16,
+      "calories": 935.0
+    },
+    {
+      "id": 22323552249,
+      "date": "2026-03-28",
+      "name": "Poznań Bieganie",
+      "type": "running",
+      "moving_time_min": 8.2,
+      "distance_km": 1.31,
+      "calories": 129.0
+    },
+    {
+      "id": 22323551692,
+      "date": "2026-03-28",
+      "name": "Poznań Bieganie",
+      "type": "running",
+      "moving_time_min": 29.8,
+      "distance_km": 5.01,
+      "calories": 452.0
+    },
+    {
+      "id": 22323550670,
+      "date": "2026-03-28",
+      "name": "Poznań Bieganie",
+      "type": "running",
+      "moving_time_min": 8.3,
+      "distance_km": 1.21,
+      "calories": 117.0
+    },
+    {
+      "id": 22309901146,
+      "date": "2026-03-26",
+      "name": "Piłka nożna",
+      "type": "soccer",
+      "moving_time_min": 88.5,
+      "distance_km": 1.42,
+      "calories": 685.0
+    },
+    {
+      "id": 22256284500,
+      "date": "2026-03-22",
+      "name": "Poznań Bieganie",
+      "type": "running",
+      "moving_time_min": 9.9,
+      "distance_km": 1.35,
+      "calories": 130.0
+    },
+    {
+      "id": 22256284042,
+      "date": "2026-03-22",
+      "name": "Poznań Bieganie",
+      "type": "running",
+      "moving_time_min": 42.7,
+      "distance_km": 5.17,
+      "calories": 607.0
+    },
+    {
+      "id": 22256282886,
+      "date": "2026-03-22",
+      "name": "Poznań Bieganie",
+      "type": "running",
+      "moving_time_min": 9.5,
+      "distance_km": 1.33,
+      "calories": 131.0
+    },
+    {
+      "id": 22245325480,
+      "date": "2026-03-21",
+      "name": "Poznań Bieganie",
+      "type": "running",
+      "moving_time_min": 9.0,
+      "distance_km": 1.32,
+      "calories": 127.0
+    },
+    {
+      "id": 22245327972,
+      "date": "2026-03-21",
+      "name": "Poznań Bieganie",
+      "type": "running",
+      "moving_time_min": 29.7,
+      "distance_km": 4.92,
+      "calories": 447.0
+    },
+    {
+      "id": 22245322330,
+      "date": "2026-03-21",
+      "name": "Poznań Bieganie",
+      "type": "running",
+      "moving_time_min": 8.6,
+      "distance_km": 1.15,
+      "calories": 115.0
+    },
+    {
+      "id": 22173578776,
+      "date": "2026-03-14",
+      "name": "Poznań Chodzenie",
+      "type": "walking",
+      "moving_time_min": 74.0,
+      "distance_km": 6.21,
+      "calories": 473.0
+    },
+    {
+      "id": 22088588128,
+      "date": "2026-03-07",
+      "name": "Poznań Bieganie",
+      "type": "running",
+      "moving_time_min": 28.2,
+      "distance_km": 4.99,
+      "calories": 438.0
+    },
+    {
+      "id": 22085438376,
+      "date": "2026-03-06",
+      "name": "Pływanie na basenie",
+      "type": "lap_swimming",
+      "moving_time_min": 36.5,
+      "distance_km": 1.12,
+      "calories": 358.0
+    },
+    {
+      "id": 22074410161,
+      "date": "2026-03-05",
+      "name": "Piłka nożna",
+      "type": "soccer",
+      "moving_time_min": 84.7,
+      "distance_km": 2.08,
+      "calories": 630.0
+    },
+    {
+      "id": 22063277551,
+      "date": "2026-03-04",
+      "name": "Pływanie na basenie",
+      "type": "lap_swimming",
+      "moving_time_min": 29.5,
+      "distance_km": 1.15,
+      "calories": 245.0
+    },
+    {
+      "id": 22039962679,
+      "date": "2026-03-02",
+      "name": "Poznań Chodzenie",
+      "type": "walking",
+      "moving_time_min": 38.9,
+      "distance_km": 3.33,
+      "calories": 259.0
+    },
+    {
+      "id": 22026389666,
+      "date": "2026-03-01",
+      "name": "Poznań Chodzenie",
+      "type": "walking",
+      "moving_time_min": 116.1,
+      "distance_km": 9.48,
+      "calories": 729.0
+    },
+    {
+      "id": 22015940094,
+      "date": "2026-02-28",
+      "name": "Poznań Chodzenie",
+      "type": "walking",
+      "moving_time_min": 94.6,
+      "distance_km": 8.29,
+      "calories": 629.0
+    },
+    {
+      "id": 22010544735,
+      "date": "2026-02-28",
+      "name": "Poznań Bieganie",
+      "type": "running",
+      "moving_time_min": 27.9,
+      "distance_km": 4.92,
+      "calories": 435.0
+    },
+    {
+      "id": 22007454950,
+      "date": "2026-02-27",
+      "name": "Pływanie na basenie",
+      "type": "lap_swimming",
+      "moving_time_min": 35.3,
+      "distance_km": 1.1,
+      "calories": 390.0
+    },
+    {
+      "id": 21996477950,
+      "date": "2026-02-26",
+      "name": "Piłka nożna",
+      "type": "soccer",
+      "moving_time_min": 85.0,
+      "distance_km": 1.73,
+      "calories": 514.0
+    },
+    {
+      "id": 21963490341,
+      "date": "2026-02-23",
+      "name": "Pływanie na basenie",
+      "type": "lap_swimming",
+      "moving_time_min": 33.9,
+      "distance_km": 1.18,
+      "calories": 290.0
+    },
+    {
+      "id": 21947444363,
+      "date": "2026-02-22",
+      "name": "Poznań Bieganie",
+      "type": "running",
+      "moving_time_min": 15.9,
+      "distance_km": 2.85,
+      "calories": 253.0
+    },
+    {
+      "id": 21934899955,
+      "date": "2026-02-21",
+      "name": "Poznań - Baza",
+      "type": "running",
+      "moving_time_min": 40.0,
+      "distance_km": 6.0,
+      "calories": 543.0
+    },
+    {
+      "id": 21921275744,
+      "date": "2026-02-19",
+      "name": "Piłka nożna",
+      "type": "soccer",
+      "moving_time_min": 86.0,
+      "distance_km": 1.6,
+      "calories": 896.0
+    },
+    {
+      "id": 21900378035,
+      "date": "2026-02-17",
+      "name": "Pływanie na basenie",
+      "type": "lap_swimming",
+      "moving_time_min": 37.6,
+      "distance_km": 1.5,
+      "calories": 360.0
+    },
+    {
+      "id": 21877963565,
+      "date": "2026-02-15",
+      "name": "Poznań Chodzenie",
+      "type": "walking",
+      "moving_time_min": 60.4,
+      "distance_km": 3.75,
+      "calories": 297.0
+    },
+    {
+      "id": 21862403979,
+      "date": "2026-02-14",
+      "name": "Poznań Bieganie",
+      "type": "running",
+      "moving_time_min": 30.0,
+      "distance_km": 5.0,
+      "calories": 469.0
+    },
+    {
+      "id": 21859249206,
+      "date": "2026-02-13",
+      "name": "Pływanie na basenie",
+      "type": "lap_swimming",
+      "moving_time_min": 41.0,
+      "distance_km": 1.32,
+      "calories": 346.0
+    },
+    {
+      "id": 21849109488,
+      "date": "2026-02-12",
+      "name": "Piłka nożna",
+      "type": "soccer",
+      "moving_time_min": 81.9,
+      "distance_km": 1.92,
+      "calories": 864.0
+    },
+    {
+      "id": 21827972373,
+      "date": "2026-02-10",
+      "name": "Pływanie na basenie",
+      "type": "lap_swimming",
+      "moving_time_min": 36.4,
+      "distance_km": 1.02,
+      "calories": 285.0
+    },
+    {
+      "id": 21807604493,
+      "date": "2026-02-08",
+      "name": "Pływanie na basenie",
+      "type": "lap_swimming",
+      "moving_time_min": 32.2,
+      "distance_km": 1.07,
+      "calories": 367.0
+    },
+    {
+      "id": 21789968147,
+      "date": "2026-02-07",
+      "name": "Poznań Bieganie",
+      "type": "running",
+      "moving_time_min": 28.1,
+      "distance_km": 5.0,
+      "calories": 452.0
+    },
+    {
+      "id": 21776318057,
+      "date": "2026-02-05",
+      "name": "Piłka nożna",
+      "type": "soccer",
+      "moving_time_min": 88.5,
+      "distance_km": 1.9,
+      "calories": 849.0
+    },
+    {
+      "id": 21766851126,
+      "date": "2026-02-04",
+      "name": "Pływanie na basenie",
+      "type": "lap_swimming",
+      "moving_time_min": 26.8,
+      "distance_km": 0.9,
+      "calories": 359.0
+    },
+    {
+      "id": 21752191063,
+      "date": "2026-02-03",
+      "name": "Poznań Bieganie",
+      "type": "running",
+      "moving_time_min": 20.8,
+      "distance_km": 3.51,
+      "calories": 319.0
+    },
+    {
+      "id": 21745042627,
+      "date": "2026-02-02",
+      "name": "Pływanie na basenie",
+      "type": "lap_swimming",
+      "moving_time_min": 36.8,
+      "distance_km": 1.2,
+      "calories": 394.0
+    },
+    {
+      "id": 21735279449,
+      "date": "2026-02-01",
+      "name": "Siła",
+      "type": "strength_training",
+      "moving_time_min": 27.9,
+      "distance_km": 0.0,
+      "calories": 120.0
+    },
+    {
+      "id": 21717237512,
+      "date": "2026-01-31",
+      "name": "Poznań Bieganie",
+      "type": "running",
+      "moving_time_min": 29.1,
+      "distance_km": 5.0,
+      "calories": 461.0
+    },
+    {
+      "id": 21713760197,
+      "date": "2026-01-30",
+      "name": "Pływanie na basenie",
+      "type": "lap_swimming",
+      "moving_time_min": 29.3,
+      "distance_km": 0.95,
+      "calories": 316.0
+    },
+    {
+      "id": 21705046754,
+      "date": "2026-01-29",
+      "name": "Piłka nożna",
+      "type": "soccer",
+      "moving_time_min": 81.6,
+      "distance_km": 1.83,
+      "calories": 530.0
+    },
+    {
+      "id": 21691262590,
+      "date": "2026-01-28",
+      "name": "Poznań Bieganie",
+      "type": "running",
+      "moving_time_min": 23.0,
+      "distance_km": 3.77,
+      "calories": 343.0
+    },
+    {
+      "id": 21646657653,
+      "date": "2026-01-24",
+      "name": "Poznań Bieganie",
+      "type": "running",
+      "moving_time_min": 29.3,
+      "distance_km": 4.99,
+      "calories": 459.0
+    },
+    {
+      "id": 21633364207,
+      "date": "2026-01-22",
+      "name": "Piłka nożna",
+      "type": "soccer",
+      "moving_time_min": 88.1,
+      "distance_km": 1.68,
+      "calories": 677.0
+    },
+    {
+      "id": 21623737465,
+      "date": "2026-01-21",
+      "name": "Pływanie na basenie",
+      "type": "lap_swimming",
+      "moving_time_min": 33.0,
+      "distance_km": 1.02,
+      "calories": 404.0
+    },
+    {
+      "id": 21608610741,
+      "date": "2026-01-20",
+      "name": "Poznań Bieganie",
+      "type": "running",
+      "moving_time_min": 22.0,
+      "distance_km": 3.51,
+      "calories": 330.0
+    },
+    {
+      "id": 21591202010,
+      "date": "2026-01-18",
+      "name": "Siła",
+      "type": "strength_training",
+      "moving_time_min": 50.1,
+      "distance_km": 0.0,
+      "calories": 195.0
+    },
+    {
+      "id": 21591201891,
+      "date": "2026-01-17",
+      "name": "Pływanie na basenie",
+      "type": "lap_swimming",
+      "moving_time_min": 0.0,
+      "distance_km": 0.0,
+      "calories": 0.0
+    },
+    {
+      "id": 21572842404,
+      "date": "2026-01-17",
+      "name": "Poznań Bieganie",
+      "type": "running",
+      "moving_time_min": 30.4,
+      "distance_km": 4.94,
+      "calories": 475.0
+    },
+    {
+      "id": 21558938768,
+      "date": "2026-01-15",
+      "name": "Pływanie na basenie",
+      "type": "lap_swimming",
+      "moving_time_min": 40.7,
+      "distance_km": 1.25,
+      "calories": 365.0
+    },
+    {
+      "id": 21537538867,
+      "date": "2026-01-13",
+      "name": "Siła",
+      "type": "strength_training",
+      "moving_time_min": 48.3,
+      "distance_km": 0.0,
+      "calories": 310.0
+    },
+    {
+      "id": 21525634351,
+      "date": "2026-01-12",
+      "name": "Bieganie",
+      "type": "running",
+      "moving_time_min": 24.4,
+      "distance_km": 3.41,
+      "calories": 335.0
+    },
+    {
+      "id": 21516439222,
+      "date": "2026-01-11",
+      "name": "Pływanie na basenie",
+      "type": "lap_swimming",
+      "moving_time_min": 35.0,
+      "distance_km": 1.02,
+      "calories": 258.0
+    },
+    {
+      "id": 21498673108,
+      "date": "2026-01-10",
+      "name": "Poznań Bieganie",
+      "type": "running",
+      "moving_time_min": 33.9,
+      "distance_km": 5.04,
+      "calories": 493.0
+    },
+    {
+      "id": 21495408070,
+      "date": "2026-01-09",
+      "name": "Pływanie na basenie",
+      "type": "lap_swimming",
+      "moving_time_min": 41.6,
+      "distance_km": 1.27,
+      "calories": 361.0
+    },
+    {
+      "id": 21485738206,
+      "date": "2026-01-08",
+      "name": "Piłka nożna",
+      "type": "soccer",
+      "moving_time_min": 83.1,
+      "distance_km": 1.95,
+      "calories": 782.0
+    },
+    {
+      "id": 21475682838,
+      "date": "2026-01-07",
+      "name": "Pływanie na basenie",
+      "type": "lap_swimming",
+      "moving_time_min": 37.3,
+      "distance_km": 1.1,
+      "calories": 347.0
+    },
+    {
+      "id": 21465877922,
+      "date": "2026-01-06",
+      "name": "Pływanie na basenie",
+      "type": "lap_swimming",
+      "moving_time_min": 35.1,
+      "distance_km": 0.93,
+      "calories": 307.0
+    },
+    {
+      "id": 21444472463,
+      "date": "2026-01-04",
+      "name": "Pływanie na basenie",
+      "type": "lap_swimming",
+      "moving_time_min": 29.9,
+      "distance_km": 0.9,
+      "calories": 248.0
+    },
+    {
+      "id": 21429783962,
+      "date": "2026-01-03",
+      "name": "Poznań - Baza",
+      "type": "running",
+      "moving_time_min": 34.0,
+      "distance_km": 5.18,
+      "calories": 498.0
+    },
+    {
+      "id": 21420403628,
+      "date": "2026-01-02",
+      "name": "Pływanie na basenie",
+      "type": "lap_swimming",
+      "moving_time_min": 28.8,
+      "distance_km": 0.78,
+      "calories": 273.0
+    },
+    {
+      "id": 21403796789,
+      "date": "2025-12-31",
+      "name": "Poznań - Regeneracja",
+      "type": "running",
+      "moving_time_min": 25.7,
+      "distance_km": 3.78,
+      "calories": 375.0
+    },
+    {
+      "id": 21396202458,
+      "date": "2025-12-30",
+      "name": "Pływanie na basenie",
+      "type": "lap_swimming",
+      "moving_time_min": 30.1,
+      "distance_km": 0.88,
+      "calories": 239.0
+    },
+    {
+      "id": 21383869632,
+      "date": "2025-12-29",
+      "name": "Poznań Bieganie",
+      "type": "running",
+      "moving_time_min": 21.1,
+      "distance_km": 3.18,
+      "calories": 310.0
+    },
+    {
+      "id": 21377629262,
+      "date": "2025-12-28",
+      "name": "Pływanie na basenie",
+      "type": "lap_swimming",
+      "moving_time_min": 28.9,
+      "distance_km": 0.72,
+      "calories": 234.0
+    },
+    {
+      "id": 21363374474,
+      "date": "2025-12-27",
+      "name": "Squash",
+      "type": "squash",
+      "moving_time_min": 54.7,
+      "distance_km": 0.34,
+      "calories": 402.0
+    },
+    {
+      "id": 21361421304,
+      "date": "2025-12-27",
+      "name": "Poznań Bieganie",
+      "type": "running",
+      "moving_time_min": 33.6,
+      "distance_km": 5.0,
+      "calories": 499.0
+    },
+    {
+      "id": 21355735136,
+      "date": "2025-12-26",
+      "name": "Poznań Bieganie",
+      "type": "running",
+      "moving_time_min": 19.7,
+      "distance_km": 3.08,
+      "calories": 309.0
+    },
+    {
+      "id": 21339996468,
+      "date": "2025-12-24",
+      "name": "Poznań Bieganie",
+      "type": "running",
+      "moving_time_min": 18.5,
+      "distance_km": 3.0,
+      "calories": 297.0
+    },
+    {
+      "id": 21335353824,
+      "date": "2025-12-23",
+      "name": "Pływanie na basenie",
+      "type": "lap_swimming",
+      "moving_time_min": 25.3,
+      "distance_km": 0.65,
+      "calories": 209.0
+    },
+    {
+      "id": 21323544223,
+      "date": "2025-12-22",
+      "name": "Poznań Bieganie",
+      "type": "running",
+      "moving_time_min": 21.5,
+      "distance_km": 3.1,
+      "calories": 278.0
+    },
+    {
+      "id": 21318082292,
+      "date": "2025-12-21",
+      "name": "Pływanie na basenie",
+      "type": "lap_swimming",
+      "moving_time_min": 25.8,
+      "distance_km": 0.68,
+      "calories": 234.0
+    },
+    {
+      "id": 21303267689,
+      "date": "2025-12-20",
+      "name": "Poznań Bieganie",
+      "type": "running",
+      "moving_time_min": 32.8,
+      "distance_km": 5.04,
+      "calories": 509.0
+    },
+    {
+      "id": 21300823635,
+      "date": "2025-12-19",
+      "name": "Pływanie na basenie",
+      "type": "lap_swimming",
+      "moving_time_min": 31.1,
+      "distance_km": 0.78,
+      "calories": 310.0
+    },
+    {
+      "id": 21275168086,
+      "date": "2025-12-16",
+      "name": "Pływanie na basenie",
+      "type": "lap_swimming",
+      "moving_time_min": 23.4,
+      "distance_km": 0.62,
+      "calories": 231.0
+    },
+    {
+      "id": 21263689006,
+      "date": "2025-12-15",
+      "name": "Poznań Bieganie",
+      "type": "running",
+      "moving_time_min": 19.0,
+      "distance_km": 2.74,
+      "calories": 225.0
+    },
+    {
+      "id": 21258244932,
+      "date": "2025-12-14",
+      "name": "Pływanie na basenie",
+      "type": "lap_swimming",
+      "moving_time_min": 21.5,
+      "distance_km": 0.45,
+      "calories": 195.0
     }
   ]
 }
