@@ -38,7 +38,17 @@ jobs:
           client = Garmin(email, password)
           client.login()
 
-          raw_activities = client.get_activities(0, 50)
+          raw_activities = []
+          start = 0
+          limit = 100
+          while True:
+              batch = client.get_activities(start, limit)
+              if not batch:
+                  break
+              raw_activities.extend(batch)
+              if len(batch) < limit:
+                  break
+              start += limit
           activities = []
           for a in raw_activities:
               activities.append({
