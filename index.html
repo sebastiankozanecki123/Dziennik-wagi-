@@ -251,6 +251,16 @@
         <div class="kpi-value" id="kpiGarminCount">—</div>
         <div class="kpi-sub" id="kpiGarminSub">brak synchronizacji</div>
       </div>
+      <div class="card">
+        <div class="kpi-label">Prognoza wagi (14 dni)</div>
+        <div class="kpi-value" id="kpiForecast14">—</div>
+        <div class="kpi-sub" id="kpiForecastSub">trend: brak danych</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Śr. zapotrzebowanie</div>
+        <div class="kpi-value" id="kpiTdee">—</div>
+        <div class="kpi-sub" id="kpiTdeeSub">190 cm · umiarkowana (×1,55)</div>
+      </div>
     </section>
 
     <section class="two-col">
@@ -349,6 +359,74 @@
       </div>
     </section>
 
+    <section class="card" style="margin-bottom:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <div>
+          <h2 style="margin:0;font-size:1.05rem;">Prognoza wagi i codzienne zapotrzebowanie kaloryczne (TDEE)</h2>
+          <div class="subtitle">Wzrost: 190 cm · aktywność umiarkowana (×1,55) · waga liczona ze średniej rano/wieczór dla każdego dnia</div>
+        </div>
+        <div class="toolbar" style="align-items:center;">
+          <label style="flex-direction:row;align-items:center;gap:6px;">
+            Wiek:
+            <input type="number" id="profileAgeInput" min="15" max="100" step="1" style="width:72px;padding:5px 8px;" />
+          </label>
+          <label style="flex-direction:row;align-items:center;gap:6px;">
+            Płeć:
+            <select id="profileSexInput" style="padding:5px 8px;">
+              <option value="male">Mężczyzna</option>
+              <option value="female">Kobieta</option>
+            </select>
+          </label>
+          <label style="flex-direction:row;align-items:center;gap:6px;">
+            Horyzont:
+            <select id="forecastDaysInput" style="padding:5px 8px;">
+              <option value="7">7 dni</option>
+              <option value="14" selected>14 dni</option>
+              <option value="30">30 dni</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="sub-kpis">
+        <div class="sub-kpi">
+          <div class="sub-kpi-label">Prognoza za 7 dni</div>
+          <div class="sub-kpi-val" id="fc7Val">—</div>
+          <div class="sub-kpi-sub" id="fc7Delta">—</div>
+        </div>
+        <div class="sub-kpi">
+          <div class="sub-kpi-label">Prognoza za 14 dni</div>
+          <div class="sub-kpi-val" id="fc14Val">—</div>
+          <div class="sub-kpi-sub" id="fc14Delta">—</div>
+        </div>
+        <div class="sub-kpi">
+          <div class="sub-kpi-label">Prognoza za 30 dni</div>
+          <div class="sub-kpi-val" id="fc30Val">—</div>
+          <div class="sub-kpi-sub" id="fc30Delta">—</div>
+        </div>
+        <div class="sub-kpi">
+          <div class="sub-kpi-label">Śr. TDEE (z wpisów)</div>
+          <div class="sub-kpi-val" id="tdeeAvgVal">—</div>
+          <div class="sub-kpi-sub" id="tdeeBmrSub">BMR: —</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Śr. waga (R/W)</th>
+              <th>BMR</th>
+              <th>TDEE (×1,55)</th>
+              <th>Redukcja (-500)</th>
+            </tr>
+          </thead>
+          <tbody id="tdeeTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
     <section class="two-col">
       <div class="card">
         <h2 style="margin:0 0 12px;font-size:1.05rem;">Historia pomiarów wagi</h2>
@@ -443,7 +521,7 @@
         </table>
       </div>
 
-      <h3 style="margin:0 0 10px;font-size:0.98rem;">Lista ostatnich treningów</h3>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;"><h3 style="margin:0;font-size:0.98rem;">Lista treningów</h3><span class="subtitle" id="garminListCount"></span></div>
       <div class="table-wrap">
         <table>
           <thead>
@@ -467,6 +545,10 @@
     const WATER_KEY = 'dziennik_wagi_water_v2';
     const WATER_GOAL_KEY = 'dziennik_wagi_water_goal_v1';
     const THEME_KEY = 'dziennik_wagi_theme_v1';
+    const AGE_KEY = 'dziennik_wagi_age_v1';
+    const SEX_KEY = 'dziennik_wagi_sex_v1';
+    const HEIGHT_CM = 190;
+    const ACTIVITY_FACTOR = 1.55;
 
     const GARMIN_TYPE_LABELS = {
       running: 'Bieg',
@@ -502,6 +584,8 @@
     let waterDefaultGoal = loadWaterDefaultGoal();
     let waterByDate = loadWater();
     let garminActivities = [];
+    let profileAge = loadAge();
+    let profileSex = loadSex();
     let sortKey = 'date';
     let sortAsc = true;
     let weightChart;
@@ -536,6 +620,16 @@
     function loadWaterDefaultGoal() {
       const val = parseFloat(localStorage.getItem(WATER_GOAL_KEY));
       return Number.isFinite(val) && val > 0 ? val : 2.0;
+    }
+
+    function loadAge() {
+      const val = parseInt(localStorage.getItem(AGE_KEY), 10);
+      return Number.isFinite(val) && val >= 15 && val <= 100 ? val : 32;
+    }
+
+    function loadSex() {
+      const val = localStorage.getItem(SEX_KEY);
+      return val === 'female' ? 'female' : 'male';
     }
 
     function normalizeWaterRecord(rec) {
@@ -582,6 +676,8 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
       localStorage.setItem(WATER_KEY, JSON.stringify(waterByDate));
       localStorage.setItem(WATER_GOAL_KEY, String(waterDefaultGoal));
+      localStorage.setItem(AGE_KEY, String(profileAge));
+      localStorage.setItem(SEX_KEY, profileSex);
     }
 
     function periodRank(p) {
@@ -764,18 +860,48 @@
       const chrono = sortChronological(entries).filter(e => filter === 'all' || e.period === filter);
 
       if (weightChart) weightChart.destroy();
+      const baseLabels = chrono.map(e => `${formatDatePl(e.date)} (${e.period === 'rano' ? 'R' : 'W'})`);
+      const fcObj = computeWeightForecast();
+      const horizonDays = parseInt(document.getElementById('forecastDaysInput')?.value || '14', 10);
+      const chartLabels = [...baseLabels];
+      const chartDatasets = [{
+        label: 'Waga (kg)',
+        data: chrono.map(e => e.weight),
+        borderColor: weightColor,
+        backgroundColor: weightColor,
+        tension: 0.25,
+        pointRadius: 3
+      }];
+      if (fcObj && chrono.length >= 2) {
+        const fcSeries = new Array(chrono.length).fill(null);
+        fcSeries[chrono.length - 1] = Number(fcObj.lastWeight.toFixed(2));
+        const step = horizonDays > 14 ? 3 : 1;
+        for (let d = step; d <= horizonDays; d += step) {
+          const p = fcObj.predict(d);
+          chartLabels.push(`${formatDatePl(p.date)} (prognoza)`);
+          fcSeries.push(Number(p.weight.toFixed(2)));
+        }
+        if (horizonDays % step !== 0) {
+          const p = fcObj.predict(horizonDays);
+          chartLabels.push(`${formatDatePl(p.date)} (prognoza)`);
+          fcSeries.push(Number(p.weight.toFixed(2)));
+        }
+        chartDatasets.push({
+          label: `Prognoza (${horizonDays} dni)`,
+          data: fcSeries,
+          borderColor: goalColor,
+          backgroundColor: goalColor,
+          borderDash: [6, 5],
+          tension: 0.2,
+          pointRadius: 2
+        });
+      }
+
       weightChart = new Chart(document.getElementById('weightChart').getContext('2d'), {
         type: 'line',
         data: {
-          labels: chrono.map(e => `${formatDatePl(e.date)} (${e.period === 'rano' ? 'R' : 'W'})`),
-          datasets: [{
-            label: 'Waga (kg)',
-            data: chrono.map(e => e.weight),
-            borderColor: weightColor,
-            backgroundColor: weightColor,
-            tension: 0.25,
-            pointRadius: 3
-          }]
+          labels: chartLabels,
+          datasets: chartDatasets
         },
         options: {
           responsive: true,
@@ -912,7 +1038,8 @@
 
       // Lista ostatnich treningów
       const tbody = document.getElementById('garminTableBody');
-      tbody.innerHTML = filtered.slice(0, 50).map(a => `
+      document.getElementById('garminListCount').textContent = `Wyświetlono: ${filtered.length}`;
+      tbody.innerHTML = filtered.map(a => `
         <tr>
           <td>${formatDatePl(a.date)}</td>
           <td><strong>${a.name || 'Trening'}</strong></td>
@@ -956,11 +1083,159 @@
       }
     }
 
+
+    function getDailyAverageWeights() {
+      const map = new Map();
+      for (const e of entries) {
+        if (!e.date || !Number.isFinite(Number(e.weight))) continue;
+        if (!map.has(e.date)) map.set(e.date, []);
+        map.get(e.date).push(Number(e.weight));
+      }
+      return [...map.entries()]
+        .sort((a, b) => a[0].localeCompare(b[0]))
+        .map(([date, vals]) => ({
+          date,
+          avgWeight: vals.reduce((s, x) => s + x, 0) / vals.length,
+          count: vals.length
+        }));
+    }
+
+    function calcBmr(weightKg) {
+      const base = 10 * weightKg + 6.25 * HEIGHT_CM - 5 * profileAge;
+      return profileSex === 'female' ? base - 161 : base + 5;
+    }
+
+    function calcTdee(weightKg) {
+      return calcBmr(weightKg) * ACTIVITY_FACTOR;
+    }
+
+    function addDaysIso(iso, days) {
+      const d = new Date(iso + 'T12:00:00Z');
+      d.setUTCDate(d.getUTCDate() + days);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function computeWeightForecast() {
+      const daily = getDailyAverageWeights();
+      if (daily.length === 0) return null;
+
+      const last = daily[daily.length - 1];
+      if (daily.length === 1) {
+        return {
+          slopePerDay: 0,
+          lastDate: last.date,
+          lastWeight: last.avgWeight,
+          predict: (days) => ({ date: addDaysIso(last.date, days), weight: last.avgWeight, delta: 0 })
+        };
+      }
+
+      // Linear regression on day index relative to first entry
+      const t0 = new Date(daily[0].date + 'T12:00:00Z').getTime();
+      const pts = daily.map(d => ({
+        x: (new Date(d.date + 'T12:00:00Z').getTime() - t0) / 86400000,
+        y: d.avgWeight
+      }));
+      const n = pts.length;
+      const meanX = pts.reduce((s, p) => s + p.x, 0) / n;
+      const meanY = pts.reduce((s, p) => s + p.y, 0) / n;
+      let num = 0, den = 0;
+      for (const p of pts) {
+        num += (p.x - meanX) * (p.y - meanY);
+        den += (p.x - meanX) ** 2;
+      }
+      const rawSlope = den > 0 ? num / den : 0;
+      // Clamp extreme slopes to avoid runaway projections from 2 points
+      const slopePerDay = Math.max(-0.35, Math.min(0.35, rawSlope));
+      const lastX = pts[pts.length - 1].x;
+
+      return {
+        slopePerDay,
+        lastDate: last.date,
+        lastWeight: last.avgWeight,
+        predict: (days) => {
+          const w = Math.max(30, last.avgWeight + slopePerDay * days);
+          return { date: addDaysIso(last.date, days), weight: w, delta: w - last.avgWeight };
+        }
+      };
+    }
+
+    function renderForecastAndTdee() {
+      const daily = getDailyAverageWeights();
+      const fc = computeWeightForecast();
+      const horizon = parseInt(document.getElementById('forecastDaysInput')?.value || '14', 10);
+
+      const kpiFc = document.getElementById('kpiForecast14');
+      const kpiFcSub = document.getElementById('kpiForecastSub');
+      const kpiTdee = document.getElementById('kpiTdee');
+      const kpiTdeeSub = document.getElementById('kpiTdeeSub');
+
+      if (!fc) {
+        kpiFc.textContent = '—';
+        kpiFcSub.textContent = 'brak pomiarów';
+        kpiTdee.textContent = '—';
+        ['fc7Val', 'fc14Val', 'fc30Val', 'tdeeAvgVal'].forEach(id => {
+          document.getElementById(id).textContent = '—';
+        });
+        ['fc7Delta', 'fc14Delta', 'fc30Delta', 'tdeeBmrSub'].forEach(id => {
+          document.getElementById(id).textContent = 'brak danych';
+        });
+        document.getElementById('tdeeTableBody').innerHTML =
+          '<tr><td colspan="5" class="subtitle">Dodaj pomiary wagi, aby obliczyć prognozę i TDEE.</td></tr>';
+        return;
+      }
+
+      const p7 = fc.predict(7);
+      const p14 = fc.predict(14);
+      const p30 = fc.predict(30);
+      const pSel = fc.predict(horizon);
+
+      const slopePerWeek = fc.slopePerDay * 7;
+      const slopeLabel = `${slopePerWeek >= 0 ? '+' : ''}${slopePerWeek.toFixed(2).replace('.', ',')} kg/tydz.`;
+
+      kpiFc.textContent = formatKg(pSel.weight);
+      kpiFcSub.textContent = `${horizon} dni · ${slopeLabel}`;
+
+      const fmtDeltaFc = (d) => `${d.delta >= 0 ? '+' : ''}${d.delta.toFixed(2).replace('.', ',')} kg vs ostatnia`;
+      document.getElementById('fc7Val').textContent = formatKg(p7.weight);
+      document.getElementById('fc7Delta').textContent = fmtDeltaFc(p7);
+      document.getElementById('fc14Val').textContent = formatKg(p14.weight);
+      document.getElementById('fc14Delta').textContent = fmtDeltaFc(p14);
+      document.getElementById('fc30Val').textContent = formatKg(p30.weight);
+      document.getElementById('fc30Delta').textContent = fmtDeltaFc(p30);
+
+      const tdeeList = daily.map(d => calcTdee(d.avgWeight));
+      const bmrList = daily.map(d => calcBmr(d.avgWeight));
+      const avgTdee = tdeeList.reduce((s, x) => s + x, 0) / tdeeList.length;
+      const avgBmr = bmrList.reduce((s, x) => s + x, 0) / bmrList.length;
+
+      kpiTdee.textContent = `${Math.round(avgTdee).toLocaleString('pl-PL')} kcal`;
+      kpiTdeeSub.textContent = `${HEIGHT_CM} cm · ${profileSex === 'male' ? 'M' : 'K'} · ${profileAge} lat`;
+      document.getElementById('tdeeAvgVal').textContent = `${Math.round(avgTdee).toLocaleString('pl-PL')} kcal`;
+      document.getElementById('tdeeBmrSub').textContent = `śr. BMR: ${Math.round(avgBmr).toLocaleString('pl-PL')} kcal`;
+
+      const tbody = document.getElementById('tdeeTableBody');
+      tbody.innerHTML = [...daily].reverse().slice(0, 14).map(d => {
+        const bmr = Math.round(calcBmr(d.avgWeight));
+        const tdee = Math.round(calcTdee(d.avgWeight));
+        const cut = Math.max(1200, tdee - 500);
+        return `
+          <tr>
+            <td>${formatDatePl(d.date)}</td>
+            <td><strong>${formatKg(d.avgWeight)}</strong> <span class="subtitle">(${d.count}×)</span></td>
+            <td>${bmr.toLocaleString('pl-PL')} kcal</td>
+            <td><strong>${tdee.toLocaleString('pl-PL')} kcal</strong></td>
+            <td class="good">${cut.toLocaleString('pl-PL')} kcal</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
     function renderAll() {
       saveAll();
       computeKpis();
       renderWeightTable();
       renderWaterTable();
+      renderForecastAndTdee();
       renderCharts();
     }
 
@@ -1155,6 +1430,23 @@
           }
         }
         document.getElementById('waterDefaultGoalInput').value = waterDefaultGoal;
+    document.getElementById('profileAgeInput').value = profileAge;
+    document.getElementById('profileSexInput').value = profileSex;
+    document.getElementById('profileAgeInput').addEventListener('change', e => {
+      const val = parseInt(e.target.value, 10);
+      if (Number.isFinite(val) && val >= 15 && val <= 100) {
+        profileAge = val;
+        renderAll();
+      }
+    });
+    document.getElementById('profileSexInput').addEventListener('change', e => {
+      profileSex = e.target.value === 'female' ? 'female' : 'male';
+      renderAll();
+    });
+    document.getElementById('forecastDaysInput').addEventListener('change', () => {
+      renderForecastAndTdee();
+      renderCharts();
+    });
         syncWaterFormToDate(getSelectedWaterDate());
         renderAll();
       } catch {
