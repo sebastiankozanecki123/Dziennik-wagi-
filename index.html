@@ -164,6 +164,33 @@
       align-items: center;
       justify-content: space-between;
     }
+    .sub-kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .sub-kpi {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .sub-kpi-label {
+      color: var(--muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .sub-kpi-val {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .sub-kpi-sub {
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-top: 2px;
+    }
   </style>
 </head>
 <body>
@@ -361,9 +388,12 @@
     </section>
 
     <section class="card" style="margin-top:18px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-        <h2 style="margin:0;font-size:1.05rem;">Treningi (Garmin Connect — auto-sync)</h2>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+        <h2 style="margin:0;font-size:1.05rem;">Podsumowanie roczne treningów (Garmin Connect)</h2>
         <div class="toolbar" style="align-items:center;">
+          <select id="garminYearFilter">
+            <option value="all">Wszystkie lata</option>
+          </select>
           <select id="garminTypeFilter">
             <option value="all">Wszystkie dyscypliny</option>
           </select>
@@ -371,6 +401,49 @@
           <button id="refreshGarminBtn" type="button">Odśwież</button>
         </div>
       </div>
+
+      <div class="sub-kpis">
+        <div class="sub-kpi">
+          <div class="sub-kpi-label">Liczba treningów</div>
+          <div class="sub-kpi-val" id="gSumCount">0</div>
+          <div class="sub-kpi-sub" id="gSumCountSub">w wybranym okresie</div>
+        </div>
+        <div class="sub-kpi">
+          <div class="sub-kpi-label">Łączny czas</div>
+          <div class="sub-kpi-val" id="gSumTime">0 min</div>
+          <div class="sub-kpi-sub" id="gSumTimeAvg">śr. 0 min / trening</div>
+        </div>
+        <div class="sub-kpi">
+          <div class="sub-kpi-label">Łączny dystans</div>
+          <div class="sub-kpi-val" id="gSumDist">0,0 km</div>
+          <div class="sub-kpi-sub" id="gSumDistAvg">śr. 0,0 km / trening</div>
+        </div>
+        <div class="sub-kpi">
+          <div class="sub-kpi-label">Suma kalorii</div>
+          <div class="sub-kpi-val" id="gSumCal">0 kcal</div>
+          <div class="sub-kpi-sub" id="gSumCalAvg">śr. 0 kcal / trening</div>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:18px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Dyscyplina</th>
+              <th>Treningi</th>
+              <th>Udział</th>
+              <th>Łączny czas</th>
+              <th>Śr. czas</th>
+              <th>Dystans</th>
+              <th>Suma kcal</th>
+              <th>Śr. kcal</th>
+            </tr>
+          </thead>
+          <tbody id="garminSummaryBody"></tbody>
+        </table>
+      </div>
+
+      <h3 style="margin:0 0 10px;font-size:0.98rem;">Lista ostatnich treningów</h3>
       <div class="table-wrap">
         <table>
           <thead>
@@ -439,6 +512,14 @@
       const key = String(rawType).toLowerCase();
       if (GARMIN_TYPE_LABELS[key]) return GARMIN_TYPE_LABELS[key];
       return key.replace(/_/g, ' ').replace(/^./, c => c.toUpperCase());
+    }
+
+    function formatDuration(totalMin) {
+      const mins = Math.round(totalMin || 0);
+      if (mins < 60) return `${mins} min`;
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      return `${h} h ${m} min`;
     }
 
     function loadEntries() {
@@ -744,22 +825,93 @@
     }
 
     function updateGarminFilterOptions() {
-      const select = document.getElementById('garminTypeFilter');
-      const prevValue = select.value;
+      const yearSelect = document.getElementById('garminYearFilter');
+      const prevYear = yearSelect.value;
+      const years = [...new Set(garminActivities.map(a => (a.date || '').slice(0, 4)).filter(y => /^\d{4}$/.test(y)))].sort((a, b) => b.localeCompare(a));
+      yearSelect.innerHTML = '<option value="all">Wszystkie lata</option>' +
+        years.map(y => `<option value="${y}">${y}</option>`).join('');
+      const currentYear = String(new Date().getFullYear());
+      if (years.includes(prevYear)) yearSelect.value = prevYear;
+      else if (years.includes(currentYear)) yearSelect.value = currentYear;
+      else yearSelect.value = 'all';
+
+      const typeSelect = document.getElementById('garminTypeFilter');
+      const prevType = typeSelect.value;
       const types = [...new Set(garminActivities.map(a => String(a.type || 'workout').toLowerCase()))].sort();
-      select.innerHTML = '<option value="all">Wszystkie dyscypliny</option>' +
+      typeSelect.innerHTML = '<option value="all">Wszystkie dyscypliny</option>' +
         types.map(t => `<option value="${t}">${formatGarminType(t)}</option>`).join('');
-      if (types.includes(prevValue)) select.value = prevValue;
+      if (types.includes(prevType)) typeSelect.value = prevType;
     }
 
-    function renderGarminTable() {
-      const tbody = document.getElementById('garminTableBody');
+    function renderGarminSection() {
+      const selectedYear = document.getElementById('garminYearFilter').value;
       const selectedType = document.getElementById('garminTypeFilter').value;
-      const filtered = garminActivities.filter(a => {
+
+      const yearFiltered = garminActivities.filter(a => {
+        if (selectedYear === 'all') return true;
+        return (a.date || '').startsWith(selectedYear);
+      });
+
+      const filtered = yearFiltered.filter(a => {
         if (selectedType === 'all') return true;
         return String(a.type || 'workout').toLowerCase() === selectedType;
       });
 
+      // KPI podsumowania wybranego roku/filtra
+      const count = filtered.length;
+      const totalMin = filtered.reduce((s, a) => s + Number(a.moving_time_min || 0), 0);
+      const totalKm = filtered.reduce((s, a) => s + Number(a.distance_km || 0), 0);
+      const calItems = filtered.filter(a => Number(a.calories) > 0);
+      const totalCal = calItems.reduce((s, a) => s + Number(a.calories), 0);
+
+      document.getElementById('gSumCount').textContent = String(count);
+      document.getElementById('gSumCountSub').textContent = selectedYear === 'all' ? 'łącznie' : `rok ${selectedYear}`;
+      document.getElementById('gSumTime').textContent = formatDuration(totalMin);
+      document.getElementById('gSumTimeAvg').textContent = `śr. ${count ? Math.round(totalMin / count) : 0} min / trening`;
+      document.getElementById('gSumDist').textContent = `${totalKm.toFixed(1).replace('.', ',')} km`;
+      document.getElementById('gSumDistAvg').textContent = `śr. ${count ? (totalKm / count).toFixed(1).replace('.', ',') : '0,0'} km / trening`;
+      document.getElementById('gSumCal').textContent = `${Math.round(totalCal).toLocaleString('pl-PL')} kcal`;
+      document.getElementById('gSumCalAvg').textContent = `śr. ${calItems.length ? Math.round(totalCal / calItems.length) : 0} kcal / trening`;
+
+      // Tabela podziału na dyscypliny (z całego wybranego roku)
+      const bySport = new Map();
+      for (const a of yearFiltered) {
+        const key = String(a.type || 'workout').toLowerCase();
+        if (!bySport.has(key)) {
+          bySport.set(key, { key, count: 0, time: 0, dist: 0, cal: 0, calCount: 0 });
+        }
+        const entry = bySport.get(key);
+        entry.count++;
+        entry.time += Number(a.moving_time_min || 0);
+        entry.dist += Number(a.distance_km || 0);
+        if (Number(a.calories) > 0) {
+          entry.cal += Number(a.calories);
+          entry.calCount++;
+        }
+      }
+
+      const summaryRows = [...bySport.values()].sort((a, b) => b.count - a.count || b.time - a.time);
+      const summaryBody = document.getElementById('garminSummaryBody');
+      if (summaryRows.length === 0) {
+        summaryBody.innerHTML = '<tr><td colspan="8" class="subtitle">Brak danych do podsumowania dla wybranego okresu.</td></tr>';
+      } else {
+        const totalYearCount = yearFiltered.length || 1;
+        summaryBody.innerHTML = summaryRows.map(s => `
+          <tr>
+            <td><span class="badge">${formatGarminType(s.key)}</span></td>
+            <td><strong>${s.count}</strong></td>
+            <td>${Math.round((s.count / totalYearCount) * 100)}%</td>
+            <td>${formatDuration(s.time)}</td>
+            <td>${Math.round(s.time / s.count)} min</td>
+            <td>${s.dist > 0 ? `${s.dist.toFixed(1).replace('.', ',')} km` : '—'}</td>
+            <td>${s.cal > 0 ? `${Math.round(s.cal).toLocaleString('pl-PL')} kcal` : '—'}</td>
+            <td>${s.calCount > 0 ? `${Math.round(s.cal / s.calCount)} kcal` : '—'}</td>
+          </tr>
+        `).join('');
+      }
+
+      // Lista ostatnich treningów
+      const tbody = document.getElementById('garminTableBody');
       tbody.innerHTML = filtered.slice(0, 50).map(a => `
         <tr>
           <td>${formatDatePl(a.date)}</td>
@@ -788,15 +940,17 @@
         kpiCount.textContent = String(garminActivities.length);
         const totalMin = garminActivities.reduce((s, a) => s + Number(a.moving_time_min || 0), 0);
         const totalKm = garminActivities.reduce((s, a) => s + Number(a.distance_km || 0), 0);
-        kpiSub.textContent = `${Math.round(totalMin)} min · ${totalKm.toFixed(1).replace('.', ',')} km`;
+        kpiSub.textContent = `${formatDuration(totalMin)} · ${totalKm.toFixed(1).replace('.', ',')} km`;
         updateGarminFilterOptions();
-        renderGarminTable();
+        renderGarminSection();
       } catch {
         garminActivities = [];
         statusEl.textContent = 'Uruchom workflow „Sync Garmin Activities” w Actions.';
         kpiCount.textContent = '—';
         kpiSub.textContent = 'brak activities.json';
         updateGarminFilterOptions();
+        document.getElementById('garminSummaryBody').innerHTML =
+          '<tr><td colspan="8" class="subtitle">Nie znaleziono pliku activities.json w repozytorium.</td></tr>';
         document.getElementById('garminTableBody').innerHTML =
           '<tr><td colspan="6" class="subtitle">Nie znaleziono pliku activities.json w repozytorium.</td></tr>';
       }
@@ -880,7 +1034,8 @@
     });
 
     document.getElementById('refreshGarminBtn').addEventListener('click', loadGarminActivities);
-    document.getElementById('garminTypeFilter').addEventListener('change', renderGarminTable);
+    document.getElementById('garminYearFilter').addEventListener('change', renderGarminSection);
+    document.getElementById('garminTypeFilter').addEventListener('change', renderGarminSection);
 
     document.getElementById('parseBulkBtn').addEventListener('click', () => {
       const lines = document.getElementById('bulkInput').value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
