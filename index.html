@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dziennik Wagi i Nawodnienia</title>
+  <title>Dziennik Wagi, Nawodnienia i Treningów</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     :root {
@@ -83,7 +83,7 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 12px;
       margin-bottom: 18px;
     }
@@ -170,8 +170,8 @@
   <div class="container">
     <header>
       <div>
-        <h1>Dziennik Wagi i Nawodnienia</h1>
-        <div class="subtitle">Pomiary masy ciała, dzienne spożycie wody (L), cele na dany dzień, wykresy oraz eksport/import</div>
+        <h1>Dziennik Wagi, Nawodnienia i Treningów</h1>
+        <div class="subtitle">Pomiary masy ciała, dzienne spożycie wody (L), cele na dzień oraz treningi ze Stravy</div>
       </div>
       <div class="toolbar">
         <button id="themeBtn" type="button">Motyw jasny/ciemny</button>
@@ -218,6 +218,11 @@
         <div class="kpi-label">Średnia wody (L/dzień)</div>
         <div class="kpi-value" id="kpiWaterAvg">—</div>
         <div class="kpi-sub" id="kpiWaterAvgSub">0 dni z wpisem</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Treningi (Strava)</div>
+        <div class="kpi-value" id="kpiStravaCount">—</div>
+        <div class="kpi-sub" id="kpiStravaSub">brak synchronizacji</div>
       </div>
     </section>
 
@@ -354,6 +359,31 @@
         </div>
       </div>
     </section>
+
+    <section class="card" style="margin-top:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <h2 style="margin:0;font-size:1.05rem;">Treningi (Strava — auto-sync)</h2>
+        <div class="toolbar" style="align-items:center;">
+          <span class="subtitle" id="stravaSyncStatus">oczekiwanie na activities.json…</span>
+          <button id="refreshStravaBtn" type="button">Odśwież</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Nazwa</th>
+              <th>Typ</th>
+              <th>Czas</th>
+              <th>Dystans</th>
+              <th>Kalorie</th>
+            </tr>
+          </thead>
+          <tbody id="stravaTableBody"></tbody>
+        </table>
+      </div>
+    </section>
   </div>
 
   <script>
@@ -456,6 +486,7 @@
     }
 
     function formatDatePl(iso) {
+      if (!iso || !iso.includes('-')) return iso || '—';
       const [y, m, d] = iso.split('-');
       return `${d}.${m}.${y}`;
     }
@@ -683,6 +714,42 @@
       });
     }
 
+    async function loadStravaActivities() {
+      const statusEl = document.getElementById('stravaSyncStatus');
+      const tbody = document.getElementById('stravaTableBody');
+      const kpiCount = document.getElementById('kpiStravaCount');
+      const kpiSub = document.getElementById('kpiStravaSub');
+      try {
+        const res = await fetch(`./activities.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('Brak activities.json');
+        const data = await res.json();
+        const list = Array.isArray(data.activities) ? data.activities : [];
+        const updatedLabel = data.updated_at
+          ? new Date(data.updated_at).toLocaleString('pl-PL')
+          : 'brak daty';
+        statusEl.textContent = `Synchronizacja: ${updatedLabel} (${list.length} treningów)`;
+        kpiCount.textContent = String(list.length);
+        const totalMin = list.reduce((s, a) => s + Number(a.moving_time_min || 0), 0);
+        kpiSub.textContent = `${Math.round(totalMin)} min łącznie`;
+
+        tbody.innerHTML = list.slice(0, 50).map(a => `
+          <tr>
+            <td>${formatDatePl(a.date)}</td>
+            <td><strong>${a.name || 'Trening'}</strong></td>
+            <td><span class="badge">${a.type || 'Workout'}</span></td>
+            <td>${a.moving_time_min ?? 0} min</td>
+            <td>${a.distance_km ?? 0} km</td>
+            <td>${a.calories ? `${Math.round(a.calories)} kcal` : '—'}</td>
+          </tr>
+        `).join('') || '<tr><td colspan="6" class="subtitle">Brak zapisanych treningów.</td></tr>';
+      } catch {
+        statusEl.textContent = 'Uruchom workflow „Sync Strava Activities” w zakładce Actions.';
+        kpiCount.textContent = '—';
+        kpiSub.textContent = 'brak activities.json';
+        tbody.innerHTML = '<tr><td colspan="6" class="subtitle">Nie znaleziono pliku activities.json w repozytorium.</td></tr>';
+      }
+    }
+
     function renderAll() {
       saveAll();
       computeKpis();
@@ -759,6 +826,8 @@
         renderAll();
       }
     });
+
+    document.getElementById('refreshStravaBtn').addEventListener('click', loadStravaActivities);
 
     document.getElementById('parseBulkBtn').addEventListener('click', () => {
       const lines = document.getElementById('bulkInput').value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
@@ -895,6 +964,7 @@
     document.getElementById('waterDefaultGoalInput').value = waterDefaultGoal;
     syncWaterFormToDate(today);
     renderAll();
+    loadStravaActivities();
   </script>
 </body>
 </html>
