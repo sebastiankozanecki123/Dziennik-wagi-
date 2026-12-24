@@ -305,6 +305,21 @@
       color: var(--accent);
       text-decoration: underline;
     }
+    .cal-day-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+    }
+    .cal-water-icon {
+      font-size: 0.78rem;
+      line-height: 1;
+      opacity: 0.95;
+    }
+    .cal-water-icon.miss {
+      opacity: 0.45;
+      filter: grayscale(1);
+    }
     .cal-num {
       font-size: 0.85rem;
       font-weight: 700;
@@ -525,6 +540,17 @@
       <div class="card">
         <h2 style="margin:0 0 10px;font-size:1.05rem;">Wykres wody vs cel dnia (L)</h2>
         <canvas id="waterChart" height="140"></canvas>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="card">
+        <h2 style="margin:0 0 10px;font-size:1.05rem;">Wykres wagi porannej</h2>
+        <canvas id="morningWeightChart" height="140"></canvas>
+      </div>
+      <div class="card">
+        <h2 style="margin:0 0 10px;font-size:1.05rem;">Wykres wagi wieczornej</h2>
+        <canvas id="eveningWeightChart" height="140"></canvas>
       </div>
     </section>
 
@@ -783,6 +809,8 @@
     let sortKey = 'date';
     let sortAsc = true;
     let weightChart;
+    let morningWeightChart;
+    let eveningWeightChart;
     let waterChart;
 
     function formatGarminType(rawType) {
@@ -1118,6 +1146,56 @@
       const waterDates = Object.keys(waterByDate).sort((a, b) => a.localeCompare(b));
       const waterRecs = waterDates.map(d => normalizeWaterRecord(waterByDate[d]));
 
+      const morningChrono = sortChronological(entries).filter(e => e.period === 'rano');
+      if (morningWeightChart) morningWeightChart.destroy();
+      morningWeightChart = new Chart(document.getElementById('morningWeightChart').getContext('2d'), {
+        type: 'line',
+        data: {
+          labels: morningChrono.map(e => formatDatePl(e.date)),
+          datasets: [{
+            label: 'Waga poranna (kg)',
+            data: morningChrono.map(e => e.weight),
+            borderColor: weightColor,
+            backgroundColor: weightColor,
+            tension: 0.25,
+            pointRadius: 3
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { labels: { color: textColor } } },
+          scales: {
+            x: { ticks: { color: textColor }, grid: { color: gridColor } },
+            y: { ticks: { color: textColor }, grid: { color: gridColor } }
+          }
+        }
+      });
+
+      const eveningChrono = sortChronological(entries).filter(e => e.period === 'wieczór');
+      if (eveningWeightChart) eveningWeightChart.destroy();
+      eveningWeightChart = new Chart(document.getElementById('eveningWeightChart').getContext('2d'), {
+        type: 'line',
+        data: {
+          labels: eveningChrono.map(e => formatDatePl(e.date)),
+          datasets: [{
+            label: 'Waga wieczorna (kg)',
+            data: eveningChrono.map(e => e.weight),
+            borderColor: goalColor,
+            backgroundColor: goalColor,
+            tension: 0.25,
+            pointRadius: 3
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { labels: { color: textColor } } },
+          scales: {
+            x: { ticks: { color: textColor }, grid: { color: gridColor } },
+            y: { ticks: { color: textColor }, grid: { color: gridColor } }
+          }
+        }
+      });
+
       if (waterChart) waterChart.destroy();
       waterChart = new Chart(document.getElementById('waterChart').getContext('2d'), {
         type: 'bar',
@@ -1220,9 +1298,22 @@
         const pills = list.slice(0, 2).map(a => `<span class="cal-pill">${formatGarminType(a.type)}</span>`).join('');
         const more = list.length > 2 ? `<span class="subtitle" style="font-size:0.7rem;">+${list.length - 2} więcej</span>` : '';
 
+        const wRec = waterByDate[iso] ? normalizeWaterRecord(waterByDate[iso]) : null;
+        let waterIconHtml = '';
+        if (wRec) {
+          const hit = wRec.drank >= wRec.goal;
+          const title = hit
+            ? `Cel wody zrealizowany: ${formatLiters(wRec.drank)} / ${formatLiters(wRec.goal)}`
+            : `Cel wody niezrealizowany: ${formatLiters(wRec.drank)} / ${formatLiters(wRec.goal)}`;
+          waterIconHtml = `<span class="cal-water-icon ${hit ? 'hit' : 'miss'}" title="${title}">${hit ? '🧴' : '🫧'}</span>`;
+        }
+
         cells.push(`
           <div class="${classes.join(' ')}" data-cal-date="${iso}">
-            <div class="cal-num">${day}</div>
+            <div class="cal-day-top">
+              <div class="cal-num">${day}</div>
+              ${waterIconHtml}
+            </div>
             <div class="cal-badges">${pills}${more}</div>
           </div>
         `);
@@ -1234,13 +1325,18 @@
 
       const selectedList = byDate.get(calSelectedDate) || [];
       const detailEl = document.getElementById('calDetail');
+      const selWater = waterByDate[calSelectedDate] ? normalizeWaterRecord(waterByDate[calSelectedDate]) : null;
+      const waterLine = selWater
+        ? `<div style="margin-top:6px;">${selWater.drank >= selWater.goal ? '🧴 Cel wody zrealizowany' : '🫧 Cel wody niezrealizowany'}: <strong>${formatLiters(selWater.drank)} / ${formatLiters(selWater.goal)}</strong></div>`
+        : '';
+
       if (selectedList.length === 0) {
-        detailEl.innerHTML = `<strong>${formatDatePl(calSelectedDate)}:</strong> brak zarejestrowanych treningów.`;
+        detailEl.innerHTML = `<strong>${formatDatePl(calSelectedDate)}:</strong> brak zarejestrowanych treningów.${waterLine}`;
       } else {
         const items = selectedList.map(a =>
           `<li><strong>${a.name || 'Trening'}</strong> (${formatGarminType(a.type)}) — ${a.moving_time_min ?? 0} min${a.distance_km ? `, ${a.distance_km} km` : ''}${a.calories ? `, ${Math.round(a.calories)} kcal` : ''}</li>`
         ).join('');
-        detailEl.innerHTML = `<strong>${formatDatePl(calSelectedDate)} (${selectedList.length}):</strong><ul style="margin:6px 0 0 18px;padding:0;">${items}</ul>`;
+        detailEl.innerHTML = `<strong>${formatDatePl(calSelectedDate)} (${selectedList.length}):</strong><ul style="margin:6px 0 0 18px;padding:0;">${items}</ul>${waterLine}`;
       }
 
       document.querySelectorAll('.cal-day[data-cal-date]').forEach(el => {
@@ -1602,6 +1698,7 @@
       renderWaterTable();
       renderForecastAndTdee();
       renderCharts();
+      renderGarminCalendar();
     }
 
     window.deleteEntry = function(id) {
