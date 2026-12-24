@@ -1,6 +1,15 @@
 {
-  "updated_at": "2026-12-23T18:42:03.899448Z",
+  "updated_at": "2026-12-24T00:44:56.714004Z",
   "activities": [
+    {
+      "id": 25487294948,
+      "date": "2026-12-23",
+      "name": "Pływanie na basenie",
+      "type": "lap_swimming",
+      "moving_time_min": 21.0,
+      "distance_km": 0.5,
+      "calories": 143.0
+    },
     {
       "id": 25476978363,
       "date": "2026-12-22",
