@@ -1,6 +1,15 @@
 {
-  "updated_at": "2026-12-29T18:42:56.920701Z",
+  "updated_at": "2026-12-30T00:43:57.234066Z",
   "activities": [
+    {
+      "id": 25548190028,
+      "date": "2026-12-29",
+      "name": "Siła",
+      "type": "strength_training",
+      "moving_time_min": 38.9,
+      "distance_km": 0.0,
+      "calories": 426.0
+    },
     {
       "id": 25535321474,
       "date": "2026-12-28",
