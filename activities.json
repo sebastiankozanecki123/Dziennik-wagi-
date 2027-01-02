@@ -1,6 +1,24 @@
 {
-  "updated_at": "2027-01-02T12:36:55.131593Z",
+  "updated_at": "2027-01-02T18:34:03.942877Z",
   "activities": [
+    {
+      "id": 25589601095,
+      "date": "2027-01-02",
+      "name": "Siła",
+      "type": "strength_training",
+      "moving_time_min": 44.1,
+      "distance_km": 0.0,
+      "calories": 458.0
+    },
+    {
+      "id": 25587035929,
+      "date": "2027-01-02",
+      "name": "Poznań Bieganie",
+      "type": "running",
+      "moving_time_min": 34.5,
+      "distance_km": 5.03,
+      "calories": 437.0
+    },
     {
       "id": 25566907427,
       "date": "2026-12-31",
